@@ -18,6 +18,12 @@ public sealed class PaperRollController : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float unrolledValue = 1f;
     [SerializeField, Min(0f)] private float unrollDuration = 1.2f;
 
+    [Header("Unroll Sound")]
+    [Tooltip("Optional AudioSource on the paper. If missing, one is created when a sound is assigned.")]
+    [SerializeField] private AudioSource unrollAudioSource = null;
+    [SerializeField] private AudioClip unrollClip = null;
+    [SerializeField, Range(0f, 1f)] private float unrollVolume = 0.7f;
+
     [Header("Button")]
     [Tooltip("Optional: the child Canvas or button to hide after unrolling. Do not assign the paper itself.")]
     [SerializeField] private GameObject buttonRoot = null;
@@ -39,6 +45,7 @@ public sealed class PaperRollController : MonoBehaviour
         paperRenderer = GetComponent<Renderer>();
         if (paperRenderer == null)
             paperRenderer = GetComponentInChildren<Renderer>();
+        unrollAudioSource = GetComponent<AudioSource>();
     }
 
     private void Awake()
@@ -92,9 +99,39 @@ public sealed class PaperRollController : MonoBehaviour
         animationStartValue = runtimeMaterial.GetFloat(rollPropertyId);
         elapsed = 0f;
         isUnrolling = true;
+        PlayUnrollSound();
 
         if (unrollDuration <= 0f)
             CompleteUnroll();
+    }
+
+    private void PlayUnrollSound()
+    {
+        if (unrollClip == null)
+            return;
+
+        if (unrollAudioSource == null)
+            unrollAudioSource = GetComponent<AudioSource>();
+
+        if (unrollAudioSource == null)
+        {
+            unrollAudioSource = gameObject.AddComponent<AudioSource>();
+            unrollAudioSource.playOnAwake = false;
+            unrollAudioSource.loop = false;
+            unrollAudioSource.spatialBlend = 1f;
+            unrollAudioSource.dopplerLevel = 0f;
+            unrollAudioSource.minDistance = 0.5f;
+            unrollAudioSource.maxDistance = 5f;
+        }
+
+        if (!unrollAudioSource.isActiveAndEnabled)
+        {
+            Debug.LogWarning("The paper's Unroll Audio Source must be active and enabled.", this);
+            return;
+        }
+
+        // Let the clip finish naturally, even after the button is hidden.
+        unrollAudioSource.PlayOneShot(unrollClip, unrollVolume);
     }
 
     private void Update()
