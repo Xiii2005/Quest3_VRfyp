@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ChoicePreviewController : MonoBehaviour
 {
@@ -22,6 +23,21 @@ public class ChoicePreviewController : MonoBehaviour
     public float minAudioDistance = 1f;
     public float maxAudioDistance = 20f;
 
+    public bool requireZoneEntry = true;
+    public Vector3 defaultLocalEulerAngles = Vector3.zero;
+    public ChoiceCard[] cards;
+    public AudioSource switchSfxSource;
+    public AudioSource rotationSfxSource;
+    public AudioClip spotlightOnClip;
+    public AudioClip spotlightRotatingClip;
+    public AudioClip spotlightOffClip;
+    [Range(0f, 1f)] public float switchSfxVolume = 0.6f;
+    [Range(0f, 1f)] public float rotationSfxVolume = 0.3f;
+    [Min(0.01f)] public float rotationSfxFadeTime = 0.15f;
+    public GameObject choosingPrompt;
+    public GameObject completionReminder;
+    public UnityEvent whenAllCardsExplored = new UnityEvent();
+
     public ChoiceOption[] options = new ChoiceOption[3]
     {
         new ChoiceOption { optionName = "GoToWork" },
@@ -29,43 +45,128 @@ public class ChoicePreviewController : MonoBehaviour
         new ChoiceOption { optionName = "CoffeeShop" }
     };
 
-    public bool CanPreview => isActiveAndEnabled && previewEnabled;
+    public bool CanPreview => isActiveAndEnabled && previewEnabled && SessionActive;
+    public bool ZoneEntered => zoneEntered;
+    public bool SessionCompleted => sessionCompleted;
+
+    private bool SessionActive => !sessionCompleted && (!requireZoneEntry || zoneEntered);
 
     private Transform currentLightTarget;
     private int currentPreview = -1;
     private readonly List<AudioSource> playingSources = new List<AudioSource>();
+    private readonly HashSet<int> exploredChoices = new HashSet<int>();
+    private bool zoneEntered;
+    private bool sessionCompleted;
+
+    private void Awake()
+    {
+        if (spotlight != null)
+        {
+            spotlight.transform.localRotation = Quaternion.Euler(defaultLocalEulerAngles);
+            spotlight.enabled = !requireZoneEntry;
+        }
+
+        if (choosingPrompt != null) choosingPrompt.SetActive(true);
+        if (completionReminder != null) completionReminder.SetActive(false);
+        StopRotationSound();
+    }
+
+    private void OnEnable()
+    {
+        if (spotlight != null) spotlight.enabled = SessionActive;
+    }
+
+    public void EnterZone()
+    {
+        if (!isActiveAndEnabled || zoneEntered || sessionCompleted) return;
+
+        zoneEntered = true;
+        currentLightTarget = null;
+        if (spotlight != null)
+        {
+            spotlight.transform.localRotation = Quaternion.Euler(defaultLocalEulerAngles);
+            spotlight.enabled = true;
+        }
+
+        StopRotationSound();
+        PlaySwitchSound(spotlightOnClip);
+    }
 
     private void Update()
     {
-        if (spotlight == null || currentLightTarget == null) return;
+        UpdateLight(Time.deltaTime);
+    }
+
+    private void UpdateLight(float deltaTime)
+    {
+        if (!SessionActive || spotlight == null || !spotlight.enabled || currentLightTarget == null)
+        {
+            UpdateRotationSound(false, deltaTime);
+            return;
+        }
 
         Vector3 direction =
             currentLightTarget.position - spotlight.transform.position;
 
-        if (direction.sqrMagnitude < 0.001f) return;
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            UpdateRotationSound(false, deltaTime);
+            return;
+        }
 
         Quaternion targetRotation =
             Quaternion.LookRotation(direction, Vector3.up);
 
+        Quaternion previousRotation = spotlight.transform.rotation;
         spotlight.transform.rotation = Quaternion.RotateTowards(
-            spotlight.transform.rotation,
+            previousRotation,
             targetRotation,
-            turnSpeed * Time.deltaTime
+            Mathf.Max(0f, turnSpeed) * deltaTime
         );
+        UpdateRotationSound(Quaternion.Angle(previousRotation, spotlight.transform.rotation) > 0.001f, deltaTime);
+    }
+
+    private void LateUpdate()
+    {
+        if (!CanPreview || options == null || options.Length == 0 || cards == null || cards.Length == 0)
+            return;
+
+        int requiredChoices = 0;
+        for (int i = 0; i < options.Length; i++)
+        {
+            if (options[i] == null) continue;
+            requiredChoices++;
+            if (!exploredChoices.Contains(i)) return;
+        }
+        if (requiredChoices == 0) return;
+
+        foreach (var card in cards)
+        {
+            if (card != null && (card.IsFlipping ||
+                card.IsHeldByController(Oculus.Interaction.Input.Handedness.Left) ||
+                card.IsHeldByController(Oculus.Interaction.Input.Handedness.Right)))
+                return;
+        }
+
+        EndChoosing();
     }
 
     public void FocusForNarration(int index)
     {
-        if (!ValidIndex(index)) return;
+        if (!isActiveAndEnabled || !SessionActive || !ValidIndex(index)) return;
 
         previewEnabled = false;
         StopPreview();
         currentLightTarget = options[index].lightTarget;
     }
 
+    public void NarrateWork() => FocusForNarration(0);
+    public void NarrateStudy() => FocusForNarration(1);
+    public void NarrateCoffee() => FocusForNarration(2);
+
     public void BeginChoosing()
     {
-        previewEnabled = true;
+        if (!sessionCompleted) previewEnabled = true;
     }
 
     public void PreviewChoice(int index)
@@ -128,8 +229,59 @@ public class ChoicePreviewController : MonoBehaviour
 
     public void EndChoosing()
     {
+        if (sessionCompleted) return;
+        sessionCompleted = true;
         previewEnabled = false;
         StopPreview();
+        currentLightTarget = null;
+        StopRotationSound();
+        if (spotlight != null) spotlight.enabled = false;
+        if (zoneEntered || !requireZoneEntry) PlaySwitchSound(spotlightOffClip);
+        if (choosingPrompt != null) choosingPrompt.SetActive(false);
+        if (completionReminder != null) completionReminder.SetActive(true);
+        whenAllCardsExplored.Invoke();
+    }
+
+    public void NotifyCardFlipped(int index)
+    {
+        if (CanPreview && ValidIndex(index)) exploredChoices.Add(index);
+    }
+
+    private void PlaySwitchSound(AudioClip clip)
+    {
+        if (switchSfxSource == null || clip == null) return;
+        switchSfxSource.Stop();
+        switchSfxSource.PlayOneShot(clip, switchSfxVolume);
+    }
+
+    private void UpdateRotationSound(bool moving, float deltaTime)
+    {
+        if (rotationSfxSource == null) return;
+        if (spotlightRotatingClip == null)
+        {
+            StopRotationSound();
+            return;
+        }
+
+        if (rotationSfxSource.clip != spotlightRotatingClip)
+        {
+            rotationSfxSource.Stop();
+            rotationSfxSource.clip = spotlightRotatingClip;
+        }
+
+        rotationSfxSource.loop = true;
+        float targetVolume = moving ? rotationSfxVolume : 0f;
+        rotationSfxSource.volume = Mathf.MoveTowards(rotationSfxSource.volume, targetVolume,
+            Mathf.Max(0.01f, rotationSfxVolume) * deltaTime / Mathf.Max(0.01f, rotationSfxFadeTime));
+        if (moving && !rotationSfxSource.isPlaying) rotationSfxSource.Play();
+        if (!moving && rotationSfxSource.volume <= 0f) rotationSfxSource.Stop();
+    }
+
+    private void StopRotationSound()
+    {
+        if (rotationSfxSource == null) return;
+        rotationSfxSource.Stop();
+        rotationSfxSource.volume = 0f;
     }
 
     private bool ValidIndex(int index)
@@ -147,7 +299,8 @@ public class ChoicePreviewController : MonoBehaviour
             if (source == null) continue;
 
             source.Stop();
-            Destroy(source.gameObject);
+            if (Application.isPlaying) Destroy(source.gameObject);
+            else DestroyImmediate(source.gameObject);
         }
 
         playingSources.Clear();
@@ -175,5 +328,8 @@ public class ChoicePreviewController : MonoBehaviour
     {
         StopPreview();
         currentLightTarget = null;
+        StopRotationSound();
+        if (switchSfxSource != null) switchSfxSource.Stop();
+        if (spotlight != null) spotlight.enabled = false;
     }
 }

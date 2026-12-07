@@ -17,6 +17,7 @@ public class ChoiceCard : MonoBehaviour
     private bool lastButton;
     private bool showingBack;
     private bool isFlipping;
+    public bool IsFlipping => isFlipping;
 
     private void Awake()
     {
@@ -136,6 +137,7 @@ public class ChoiceCard : MonoBehaviour
 
         cardVisual.localRotation = end;
         isFlipping = false;
+        if (previewController != null) previewController.NotifyCardFlipped(optionIndex);
     }
 
     private void OnDisable()
