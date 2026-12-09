@@ -11,16 +11,25 @@ public class ChoiceCard : MonoBehaviour
     public GrabInteractable grabInteractable;
     public Vector3 flipAxis = Vector3.right;
     [Min(0.05f)] public float flipDuration = 0.5f;
+    public AudioSource audioSource;
+    public AudioClip flipClip;
+    public AudioClip putOnTableClip;
+    public Collider[] tableColliders = new Collider[0];
+    [Range(0f, 1f)] public float flipVolume = 0.5f;
+    [Range(0f, 1f)] public float putOnTableVolume = 0.6f;
 
     private Quaternion frontRotation;
     private IController lastController;
     private bool lastButton;
     private bool showingBack;
     private bool isFlipping;
+    private bool placementArmed;
+    private float lastPlacementSound = float.NegativeInfinity;
     public bool IsFlipping => isFlipping;
 
     private void Awake()
     {
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
         if (cardVisual == null)
         {
             Debug.LogError("ChoiceCard: assign Card Visual.", this);
@@ -33,6 +42,7 @@ public class ChoiceCard : MonoBehaviour
 
     private void Update()
     {
+        if (IsGrabbed()) placementArmed = true;
         IController controller = FindController(grabInteractable);
 
         if (controller == null || !controller.IsConnected)
@@ -118,6 +128,7 @@ public class ChoiceCard : MonoBehaviour
     private IEnumerator FlipRoutine()
     {
         isFlipping = true;
+        PlaySound(flipClip, flipVolume);
 
         Quaternion start = cardVisual.localRotation;
         Quaternion end = TargetRotation();
@@ -140,10 +151,44 @@ public class ChoiceCard : MonoBehaviour
         if (previewController != null) previewController.NotifyCardFlipped(optionIndex);
     }
 
+    private bool IsGrabbed() => grabInteractable != null &&
+        grabInteractable.State == InteractableState.Select;
+
+    private void OnCollisionEnter(Collision collision) => TryPlayPlacement(collision);
+    private void OnCollisionStay(Collision collision) => TryPlayPlacement(collision);
+
+    private void TryPlayPlacement(Collision collision)
+    {
+        if (!isActiveAndEnabled || !placementArmed || IsGrabbed() ||
+            Time.time - lastPlacementSound < 0.25f || tableColliders == null)
+            return;
+
+        bool isTable = false;
+        foreach (var table in tableColliders)
+            if (table != null && collision.collider == table) { isTable = true; break; }
+        if (!isTable) return;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y < 0.5f) continue;
+            placementArmed = false;
+            lastPlacementSound = Time.time;
+            PlaySound(putOnTableClip, putOnTableVolume);
+            return;
+        }
+    }
+
+    private void PlaySound(AudioClip clip, float volume)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip, volume);
+    }
+
     private void OnDisable()
     {
         StopAllCoroutines();
         isFlipping = false;
+        placementArmed = false;
         lastController = null;
         lastButton = false;
 
