@@ -1,0 +1,31 @@
+字幕已连接到 StressedCave 的 CaveNarration 物体。
+
+补配音：
+1. 在 CaveNarration 上手动添加 Audio Source。
+2. 关闭 Play On Awake 和 Loop，Spatial Blend 设为 0（2D），Volume 可先设 0.8。
+3. 将该 Audio Source 拖入 Cave Narration Player 的 Voice Source。
+4. 打开 Assets/NarrativeData/CaveNarration.asset。展开对应 VO_CAVE 段落，每句话都有 Subtitle 和 Audio Clip。
+5. 把逐句音频拖入相应 Audio Clip。无需再设置时长；字幕等待实际音频播完。
+
+没有音频时：按 Preview Words Per Minute 估算阅读时间，默认 120。每句 Silent Preview Seconds 为 0 表示自动；大于 0 可以单独覆盖预览秒数。这不影响已配置音频的句子。
+逐句录音清单：Documents/Narrative/Cave_Subtitle_Audio_Lines.txt，共 35 句。
+
+触发顺序：
+开场字幕结束 → 天平箭头。
+到达 Arrival_Balance 半径内 → 天平介绍。
+第一张卷纸在左盘放手并稳定 0.35 秒 → 重量旁白，只触发一次。
+四张指定卷纸都在左盘且已放手 → 天平收尾 → Choices 箭头及触发区开放。
+进入 Choices → 开场、工作、学习、其他方向、思考。三个选项开始说话时切换对应聚光灯。
+介绍结束 → 开放卡片探索。三张都翻过且放手 → 收尾字幕 → Clock 箭头及触发区开放。
+时钟亮灯、启动、计时后 → 时钟介绍 → “You are running out of time.” 起开始加速。
+倒计时到 00:00:00 后保持归零 → 等已有旁白结束 → 收尾旁白 → 闪电、石门、船的既有流程。
+成功传送登船 → 船段旁白，BoatCanvas 保持在场景中原来的位置。
+
+注意：紧迫阶段从最多 6 小时开始，倍率为 1800，约 12 秒归零。需要在实际配音导入后调节节奏。
+Canvas 的位置和原字体保留。是否处于头显舒适阅读范围，需要在头显内复核。
+
+Choices 区域音效：工作／学习／咖啡的介绍段开始时播放各自 Audio Clips，介绍段结束时停止。切换区域先停止前一组。
+介绍音量 = 对应选项 Volume × Narration Sfx Volume Multiplier（当前 0.45）；卡片预览恢复选项原音量。
+每个区域 LightTarget 下的 Choice Region Audio 有两个通过 Inspector 添加的 Audio Source。它们已按 Audio Clips 索引对应到 Audio Sources；播放时不再创建临时音源。
+紧迫滴答声：紧迫阶段强制开启 Loop，在倒计时归零时停止，期间普通时钟声保持停止。
+Choices 收尾：三张卡片完成后先停止区域环境音、播放收尾旁白；最后一句结束后再关闭聚光灯并播放 off 音效，同时开放时钟区和箭头。收尾旁白期间，即使走出 Choices 范围也会暂时保留灯光。

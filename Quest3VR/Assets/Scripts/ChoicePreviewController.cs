@@ -11,6 +11,7 @@ public class ChoicePreviewController : MonoBehaviour
         public Transform lightTarget;
         public Transform audioOrigin;
         public AudioClip[] audioClips;
+        public AudioSource[] audioSources = new AudioSource[0];
         [Range(0f, 1f)] public float volume = 0.4f;
         public bool loopAudio = true;
         public ParticleSystem[] previewEffects;
@@ -22,6 +23,7 @@ public class ChoicePreviewController : MonoBehaviour
     [Range(0f, 1f)] public float spatialBlend = 1f;
     public float minAudioDistance = 1f;
     public float maxAudioDistance = 20f;
+    [Range(0f, 1f)] public float narrationSfxVolumeMultiplier = 0.45f;
 
     public bool requireZoneEntry = true;
     public Vector3 defaultLocalEulerAngles = Vector3.zero;
@@ -36,6 +38,7 @@ public class ChoicePreviewController : MonoBehaviour
     [Min(0.01f)] public float rotationSfxFadeTime = 0.15f;
     public GameObject choosingPrompt;
     public GameObject completionReminder;
+    public UnityEvent onZoneEntered = new UnityEvent();
     public UnityEvent whenAllCardsExplored = new UnityEvent();
 
     public ChoiceOption[] options = new ChoiceOption[3]
@@ -48,6 +51,7 @@ public class ChoicePreviewController : MonoBehaviour
     public bool CanPreview => isActiveAndEnabled && previewEnabled && SessionActive;
     public bool ZoneEntered => zoneEntered;
     public bool SessionCompleted => sessionCompleted;
+    public bool LightsFinished => lightsFinished;
 
     private bool SessionActive => !sessionCompleted && (!requireZoneEntry || zoneEntered);
 
@@ -57,6 +61,7 @@ public class ChoicePreviewController : MonoBehaviour
     private readonly HashSet<int> exploredChoices = new HashSet<int>();
     private bool zoneEntered;
     private bool sessionCompleted;
+    private bool lightsFinished;
 
     private void Awake()
     {
@@ -73,7 +78,7 @@ public class ChoicePreviewController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (spotlight != null) spotlight.enabled = SessionActive;
+        if (spotlight != null) spotlight.enabled = !lightsFinished && (zoneEntered || !requireZoneEntry);
     }
 
     public void EnterZone()
@@ -90,6 +95,7 @@ public class ChoicePreviewController : MonoBehaviour
 
         StopRotationSound();
         PlaySwitchSound(spotlightOnClip);
+        onZoneEntered.Invoke();
     }
 
     private void Update()
@@ -156,8 +162,7 @@ public class ChoicePreviewController : MonoBehaviour
         if (!isActiveAndEnabled || !SessionActive || !ValidIndex(index)) return;
 
         previewEnabled = false;
-        StopPreview();
-        currentLightTarget = options[index].lightTarget;
+        PlayOption(index, narrationSfxVolumeMultiplier, false);
     }
 
     public void NarrateWork() => FocusForNarration(0);
@@ -166,43 +171,38 @@ public class ChoicePreviewController : MonoBehaviour
 
     public void BeginChoosing()
     {
+        StopPreview();
         if (!sessionCompleted) previewEnabled = true;
     }
+
+    public void StopNarrationAudio() => StopPreview();
 
     public void PreviewChoice(int index)
     {
         if (!CanPreview || !ValidIndex(index) || currentPreview == index)
             return;
 
+        PlayOption(index, 1f, true);
+    }
+
+    private void PlayOption(int index, float volumeMultiplier, bool playEffects)
+    {
         StopPreview();
 
         currentPreview = index;
         ChoiceOption option = options[index];
         currentLightTarget = option.lightTarget;
 
-        Transform origin = option.audioOrigin != null
-            ? option.audioOrigin
-            : option.lightTarget;
-
-        if (origin == null) origin = transform;
-
-        if (option.audioClips != null)
+        if (option.audioClips != null && option.audioSources != null)
         {
-            foreach (AudioClip clip in option.audioClips)
+            for (int i = 0; i < option.audioClips.Length && i < option.audioSources.Length; i++)
             {
-                if (clip == null) continue;
-
-                GameObject soundObject =
-                    new GameObject("Choice Preview Audio");
-
-                soundObject.transform.SetParent(origin, false);
-
-                AudioSource source =
-                    soundObject.AddComponent<AudioSource>();
-
+                AudioClip clip = option.audioClips[i];
+                AudioSource source = option.audioSources[i];
+                if (clip == null || source == null) continue;
                 source.playOnAwake = false;
                 source.clip = clip;
-                source.volume = option.volume;
+                source.volume = option.volume * volumeMultiplier;
                 source.loop = option.loopAudio;
                 source.spatialBlend = spatialBlend;
                 source.dopplerLevel = 0f;
@@ -218,7 +218,7 @@ public class ChoicePreviewController : MonoBehaviour
             }
         }
 
-        if (option.previewEffects != null)
+        if (playEffects && option.previewEffects != null)
         {
             foreach (ParticleSystem effect in option.previewEffects)
             {
@@ -235,11 +235,17 @@ public class ChoicePreviewController : MonoBehaviour
         StopPreview();
         currentLightTarget = null;
         StopRotationSound();
-        if (spotlight != null) spotlight.enabled = false;
-        if (zoneEntered || !requireZoneEntry) PlaySwitchSound(spotlightOffClip);
         if (choosingPrompt != null) choosingPrompt.SetActive(false);
         if (completionReminder != null) completionReminder.SetActive(true);
         whenAllCardsExplored.Invoke();
+    }
+
+    public void FinishClosingNarration()
+    {
+        if (!sessionCompleted || lightsFinished) return;
+        lightsFinished = true;
+        if (spotlight != null) spotlight.enabled = false;
+        if (zoneEntered || !requireZoneEntry) PlaySwitchSound(spotlightOffClip);
     }
 
     public void NotifyCardFlipped(int index)
@@ -299,8 +305,6 @@ public class ChoicePreviewController : MonoBehaviour
             if (source == null) continue;
 
             source.Stop();
-            if (Application.isPlaying) Destroy(source.gameObject);
-            else DestroyImmediate(source.gameObject);
         }
 
         playingSources.Clear();

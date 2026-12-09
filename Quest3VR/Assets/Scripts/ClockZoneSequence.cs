@@ -6,6 +6,7 @@ public sealed class ClockZoneSequence : MonoBehaviour
 {
     public BoxCollider triggerZone;
     public Transform playerHead;
+    public bool entryEnabled = true;
     public Light[] zoneLights = new Light[0];
     public ClockHandRotator[] clockHands = new ClockHandRotator[0];
     public CountdownDisplay countdown;
@@ -18,9 +19,11 @@ public sealed class ClockZoneSequence : MonoBehaviour
     [Min(0f)] public float clockStartDuration = 2f;
     [Min(0f)] public float countdownDelay = 1f;
     [Min(0f)] public float normalCountdownRate = 1f;
-    [Min(0f)] public float urgentCountdownRate = 1440f;
+    [Min(0f)] public float urgentStartHours = 6f;
+    [Min(0f)] public float urgentCountdownRate = 1800f;
     [Min(0f)] public float urgentHandMultiplier = 4f;
     [Min(0f)] public float speedChangeDuration = 2f;
+    public UnityEvent onZoneEntered = new UnityEvent();
     public UnityEvent onNarrationReady = new UnityEvent();
     public UnityEvent onTimeUp = new UnityEvent();
     public UnityEvent onReadyForNextFlow = new UnityEvent();
@@ -62,7 +65,7 @@ public sealed class ClockZoneSequence : MonoBehaviour
             TryStartNextFlow();
         }
 
-        if (entered || triggerZone == null || playerHead == null ||
+        if (!entryEnabled || entered || triggerZone == null || playerHead == null ||
             !triggerZone.enabled || !triggerZone.gameObject.activeInHierarchy) return;
         Vector3 offset = triggerZone.transform.InverseTransformPoint(playerHead.position) - triggerZone.center;
         Vector3 half = triggerZone.size * 0.5f;
@@ -75,6 +78,7 @@ public sealed class ClockZoneSequence : MonoBehaviour
 
     private IEnumerator EnterSequence()
     {
+        onZoneEntered.Invoke();
         foreach (var light in zoneLights)
             if (light != null) light.enabled = true;
         yield return new WaitForSeconds(lightLeadTime);
@@ -95,8 +99,14 @@ public sealed class ClockZoneSequence : MonoBehaviour
     {
         if (!Application.isPlaying || !counting || finished || urgent) return;
         urgent = true;
-        if (tickingSource != null) tickingSource.Stop();
-        if (urgentSource != null) urgentSource.Play();
+        StopSounds();
+        if (countdown != null && urgentStartHours > 0f)
+            countdown.timeRemaining = Mathf.Min(countdown.timeRemaining, urgentStartHours * 3600f);
+        if (urgentSource != null)
+        {
+            urgentSource.loop = true;
+            urgentSource.Play();
+        }
         StartSpeedChange(urgentHandMultiplier, urgentCountdownRate);
     }
 
@@ -106,6 +116,8 @@ public sealed class ClockZoneSequence : MonoBehaviour
         if (!Application.isPlaying || !counting || finished || !urgent) return;
         urgent = false;
         if (urgentSource != null) urgentSource.Stop();
+        foreach (var source in clockTickSources)
+            if (source != null) source.Play();
         if (tickingSource != null) tickingSource.Play();
         StartSpeedChange(1f, normalCountdownRate);
     }

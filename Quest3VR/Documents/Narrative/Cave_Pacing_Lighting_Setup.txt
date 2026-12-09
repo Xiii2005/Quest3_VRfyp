@@ -1,0 +1,27 @@
+2026-12-09 Cave pacing, lightning and zone lights
+
+ClockZoneSequence:
+Urgent Start Hours = 6; Urgent Countdown Rate = 1800; Speed Change Duration = 0.6.
+Six-hour countdown at rate 1800: approximately 12.3 seconds including ramp.
+Entering urgency stops tickingSource and all three clockTickSources, then loops urgentSource until the countdown reaches zero.
+Countdown still holds 00:00:00 until final narration completes. BoatCanvas remains at its original scene position after boarding.
+
+Lightning:
+EnvironmentExitSequence now references LightningStrikeCue on ClocksZone/EnvironmentFlow.
+Two pulses at 0 and 0.3 seconds, each with a 0.18 second point-light flash.
+Original particle texture/shape retained; scene-local URP particle materials under Assets/Materials/LightningURP.
+Main particle lifetime 0.65-0.8 seconds, fixed seed and AlwaysSimulate.
+Thunder delay remains 1.5 seconds. Existing three smoke references preserved.
+Play render check from clock arrival point shows visible bolt and ground illumination.
+To test only the visual during Play: Lightning Strike Cue component menu > Test > Play Lightning Strike.
+This visual-only test does not play thunder, move the door or start the boat.
+Headset stereo rendering remains to be reviewed in the headset.
+
+CaveNarration > Cave Zone Lighting:
+Wake radius 4m, Scale radius 4.5m, centered on the corresponding new light's XZ position.
+Choices and Clock use their existing trigger bounds.
+Turn Off Outside Zone is enabled: walking out switches off current zone, returning restores it.
+Moving to the next story zone switches off previous zone lights. Choices keeps its spotlight through the final closing narration, then switches off and plays the off sound.
+Boarding switches all these zone lights off. Directional light is unchanged.
+
+

@@ -12,6 +12,7 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
     }
 
     public ParticleSystem lightningEffect;
+    public LightningStrikeCue lightningCue;
     public AudioSource thunderSource;
     public AudioSource stoneRollingSource;
     public AudioSource boatDrivingSource;
@@ -76,7 +77,9 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
 
     private IEnumerator PlaySequence()
     {
-        if (lightningEffect != null)
+        if (lightningCue != null)
+            lightningCue.PlayStrike();
+        else if (lightningEffect != null)
         {
             lightningEffect.gameObject.SetActive(true);
             lightningEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);

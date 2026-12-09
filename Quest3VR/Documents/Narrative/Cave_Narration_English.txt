@@ -1,0 +1,73 @@
+CAVE SCENE - ENGLISH NARRATION
+Optimized working draft
+Narration only. Clip IDs and scene headings are not spoken.
+
+SCENE 01 - THORNS
+
+VO_CAVE_01_INTRO
+Before the day has even begun, your thoughts are already awake.
+Anxiety grows like thorns, taking root in your mind.
+When you lie down, it lingers. When you wake, it is still there.
+Sometimes, it feels as though those thoughts leave very little room for you.
+
+SCENE 02 - THE SCALE
+
+VO_CAVE_02_INTRO
+Some thoughts return so often, they begin to sound like echoes.
+Here, they have found their way onto paper.
+
+VO_CAVE_02_FIRST_PLACEMENT
+On paper, a worry weighs almost nothing.
+Yet in your mind, it can feel heavier than all the preparation and effort you have put in.
+You find yourself carrying it, even when you never meant to.
+
+VO_CAVE_02_COMPLETE
+Carrying this much can be exhausting.
+Even the next step begins to feel heavy.
+
+SCENE 03 - CHOICES
+
+VO_CAVE_03_OPENING
+Another crossroads.
+The next step used to seem so clear.
+Now, more than one future is calling.
+
+VO_CAVE_03_WORK
+Begin working, and step into a new world.
+
+VO_CAVE_03_STUDY
+Continue your studies, and keep learning.
+
+VO_CAVE_03_OTHER
+Or follow another interest, and see where it leads.
+
+VO_CAVE_03_REFLECTION
+Each path leads somewhere different.
+The possibilities can feel dizzying.
+What draws you in? What makes you hesitate?
+
+VO_CAVE_03_COMPLETE
+Which choice is right for you?
+You search for certainty, but it does not arrive.
+
+SCENE 04 - CLOCKS
+
+VO_CAVE_04_INTRO
+Time moves on, steady and indifferent.
+So why does it feel as though yours is slipping away faster than everyone else's?
+
+VO_CAVE_04_URGENCY
+You are running out of time.
+You feel as though time is always chasing you.
+And slowly, everything begins to feel as though it might be too late.
+
+VO_CAVE_04_TIME_UP
+You hear the clocks fall silent.
+Somewhere beyond them, something begins to change.
+
+SCENE 05 - THE BOAT
+
+VO_CAVE_05_BOARDED
+Bring your feelings with you. Let them be as they are.
+You do not have to answer every question before you move forward.
+Let's go a little further, and see what we can learn about the feelings you carry.

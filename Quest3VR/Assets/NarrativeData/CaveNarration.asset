@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b0949fda76d93047aa125a7648d679b, type: 3}
+  m_Name: CaveNarration
+  m_EditorClassIdentifier: Assembly-CSharp::CaveNarrationScript
+  segments:
+  - id: VO_CAVE_01_INTRO
+    lines:
+    - id: VO_CAVE_01_INTRO_01
+      text: Before the day has even begun, your thoughts are already awake.
+      clip: {fileID: 8300000, guid: 6c6e828e6b6dd5e448093225b5d5b2f7, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_01_INTRO_02
+      text: Stress grows like thorns, taking root in your mind.
+      clip: {fileID: 8300000, guid: ba0d1ede16526744fa3b102d9ac85a78, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_01_INTRO_03
+      text: When you lie down, it lingers.
+      clip: {fileID: 8300000, guid: cd98c916d1b09e24790c3fedfbe1db61, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_01_INTRO_04
+      text: When you wake, it is still there.
+      clip: {fileID: 8300000, guid: f6ccd3e0a6009f04188f39a86f212de9, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_01_INTRO_05
+      text: Sometimes, it feels as though those thoughts leave very little room for
+        you.
+      clip: {fileID: 8300000, guid: 514dbfd13ca67174a871dcaa3cbc0feb, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_02_INTRO
+    lines:
+    - id: VO_CAVE_02_INTRO_01
+      text: Some thoughts return so often, they begin to sound like echoes.
+      clip: {fileID: 8300000, guid: ff2d6aa3f4a697a468cf421128e0847f, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_02_INTRO_02
+      text: Here, they have found their way onto paper.
+      clip: {fileID: 8300000, guid: e4fc3f5cb8f70cb4c9911192cc2ba55a, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_02_FIRST_PLACEMENT
+    lines:
+    - id: VO_CAVE_02_FIRST_PLACEMENT_01
+      text: On paper, a worry weighs almost nothing.
+      clip: {fileID: 8300000, guid: 33bc16384f066c240ae026f92df7b072, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_02_FIRST_PLACEMENT_02
+      text: Yet in your mind, it can feel heavier than all the preparation and effort
+        you have put in.
+      clip: {fileID: 8300000, guid: f14aa5bfa7925e344adc35691ff07b75, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_02_FIRST_PLACEMENT_03
+      text: You find yourself carrying it, even when you never meant to.
+      clip: {fileID: 8300000, guid: 816c6a5d34ba3064a9457d158a4610cb, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_02_COMPLETE
+    lines:
+    - id: VO_CAVE_02_COMPLETE_01
+      text: Carrying this much can be exhausting.
+      clip: {fileID: 8300000, guid: 18f43958ca6e7a94ebd7047515c8ed1e, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_02_COMPLETE_02
+      text: Even the next step begins to feel heavy.
+      clip: {fileID: 8300000, guid: a46be0deff7a7b346a7ef6df4006a98d, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_03_OPENING
+    lines:
+    - id: VO_CAVE_03_OPENING_01
+      text: Another crossroads.
+      clip: {fileID: 8300000, guid: dd7d1a807308a6745bdc871a090cd320, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_03_OPENING_02
+      text: The next step used to seem so clear.
+      clip: {fileID: 8300000, guid: 8c64ab2809acee143bba74974767747a, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_03_OPENING_03
+      text: Now, more than one future is calling.
+      clip: {fileID: 8300000, guid: 905b51a1912d1e74297f9e536f3b3902, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_03_WORK
+    lines:
+    - id: VO_CAVE_03_WORK_01
+      text: Begin working, and step into a new world.
+      clip: {fileID: 8300000, guid: 7d84adb3c7a8ec74ea5c1a6ddd540a2f, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_03_STUDY
+    lines:
+    - id: VO_CAVE_03_STUDY_01
+      text: Continue your studies, and keep learning.
+      clip: {fileID: 8300000, guid: 832a8f5f8a21c6e4a96f81fe5fc1d4d0, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_03_OTHER
+    lines:
+    - id: VO_CAVE_03_OTHER_01
+      text: Or follow another interest, and see where it leads.
+      clip: {fileID: 8300000, guid: a2e7b9fabcaa42944b30223bb9c09088, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_03_REFLECTION
+    lines:
+    - id: VO_CAVE_03_REFLECTION_01
+      text: Each path leads somewhere different.
+      clip: {fileID: 8300000, guid: 582c0623f427b364396fab3a03764b10, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_03_REFLECTION_02
+      text: The possibilities can feel dizzying.
+      clip: {fileID: 8300000, guid: 1b455f94113a39743a4f8688dd9cb281, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_03_REFLECTION_03
+      text: What draws you in?
+      clip: {fileID: 8300000, guid: a4eb0c88abdad2e448a2edece742a97a, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_03_REFLECTION_04
+      text: What makes you hesitate?
+      clip: {fileID: 8300000, guid: 092480fa4d0f85e46b09c316931dec84, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_03_COMPLETE
+    lines:
+    - id: VO_CAVE_03_COMPLETE_01
+      text: Which choice is right for you?
+      clip: {fileID: 8300000, guid: 098536e762962974d9fb43f86dc52799, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_03_COMPLETE_02
+      text: You search for certainty, but it does not arrive.
+      clip: {fileID: 8300000, guid: d2be7ada858b227489b02bf96c5db312, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_04_INTRO
+    lines:
+    - id: VO_CAVE_04_INTRO_01
+      text: Time moves on, steady and indifferent.
+      clip: {fileID: 8300000, guid: c8dbea53393f64b43bf43ff87a5bc364, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_04_INTRO_02
+      text: So why does it feel as though yours is slipping away faster than everyone
+        else's?
+      clip: {fileID: 8300000, guid: 78ff742be16f2e84c811f9212e8ea5d4, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_04_URGENCY
+    lines:
+    - id: VO_CAVE_04_URGENCY_01
+      text: You are running out of time.
+      clip: {fileID: 8300000, guid: 793e0016f74e59647ad5857a68d4a59d, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_04_URGENCY_02
+      text: You feel as though time is always chasing you.
+      clip: {fileID: 8300000, guid: 3bc1cef12e849da4c9db727b9b69b597, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_04_URGENCY_03
+      text: And slowly, everything begins to feel as though it might be too late.
+      clip: {fileID: 8300000, guid: 10304d94001429841a80f214255abcda, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_04_TIME_UP
+    lines:
+    - id: VO_CAVE_04_TIME_UP_01
+      text: You hear the clocks fall silent.
+      clip: {fileID: 8300000, guid: 3951355d0363bc04aa58dafb0db3c93e, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_04_TIME_UP_02
+      text: Somewhere beyond them, something begins to change.
+      clip: {fileID: 8300000, guid: b4b2fbb0777f9074ea146d9c35fed4b6, type: 3}
+      silentPreviewSeconds: 0
+  - id: VO_CAVE_05_BOARDED
+    lines:
+    - id: VO_CAVE_05_BOARDED_01
+      text: Bring your feelings with you.
+      clip: {fileID: 8300000, guid: 85ab6061cd254254c97b7aee04f68d95, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_05_BOARDED_02
+      text: Let them be as they are.
+      clip: {fileID: 8300000, guid: 30c31f4c82217524b857cb668c13d9e2, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_05_BOARDED_03
+      text: You do not have to answer every question before you move forward.
+      clip: {fileID: 8300000, guid: 22dece93f85aec04d87d555ff4bc50f5, type: 3}
+      silentPreviewSeconds: 0
+    - id: VO_CAVE_05_BOARDED_04
+      text: Let's go a little further, and see what we can learn about the feelings
+        you carry.
+      clip: {fileID: 8300000, guid: 8588ea5a6c3b0dc439241a6ab446b833, type: 3}
+      silentPreviewSeconds: 0

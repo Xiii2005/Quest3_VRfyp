@@ -1,0 +1,108 @@
+Cave narration: one audio file per sentence.
+Drop each file into the matching Audio Clip field in Assets/NarrativeData/CaveNarration.asset.
+
+VO_CAVE_01_INTRO_01.wav
+Before the day has even begun, your thoughts are already awake.
+
+VO_CAVE_01_INTRO_02.wav
+Anxiety grows like thorns, taking root in your mind.
+
+VO_CAVE_01_INTRO_03.wav
+When you lie down, it lingers.
+
+VO_CAVE_01_INTRO_04.wav
+When you wake, it is still there.
+
+VO_CAVE_01_INTRO_05.wav
+Sometimes, it feels as though those thoughts leave very little room for you.
+
+VO_CAVE_02_INTRO_01.wav
+Some thoughts return so often, they begin to sound like echoes.
+
+VO_CAVE_02_INTRO_02.wav
+Here, they have found their way onto paper.
+
+VO_CAVE_02_FIRST_PLACEMENT_01.wav
+On paper, a worry weighs almost nothing.
+
+VO_CAVE_02_FIRST_PLACEMENT_02.wav
+Yet in your mind, it can feel heavier than all the preparation and effort you have put in.
+
+VO_CAVE_02_FIRST_PLACEMENT_03.wav
+You find yourself carrying it, even when you never meant to.
+
+VO_CAVE_02_COMPLETE_01.wav
+Carrying this much can be exhausting.
+
+VO_CAVE_02_COMPLETE_02.wav
+Even the next step begins to feel heavy.
+
+VO_CAVE_03_OPENING_01.wav
+Another crossroads.
+
+VO_CAVE_03_OPENING_02.wav
+The next step used to seem so clear.
+
+VO_CAVE_03_OPENING_03.wav
+Now, more than one future is calling.
+
+VO_CAVE_03_WORK_01.wav
+Begin working, and step into a new world.
+
+VO_CAVE_03_STUDY_01.wav
+Continue your studies, and keep learning.
+
+VO_CAVE_03_OTHER_01.wav
+Or follow another interest, and see where it leads.
+
+VO_CAVE_03_REFLECTION_01.wav
+Each path leads somewhere different.
+
+VO_CAVE_03_REFLECTION_02.wav
+The possibilities can feel dizzying.
+
+VO_CAVE_03_REFLECTION_03.wav
+What draws you in?
+
+VO_CAVE_03_REFLECTION_04.wav
+What makes you hesitate?
+
+VO_CAVE_03_COMPLETE_01.wav
+Which choice is right for you?
+
+VO_CAVE_03_COMPLETE_02.wav
+You search for certainty, but it does not arrive.
+
+VO_CAVE_04_INTRO_01.wav
+Time moves on, steady and indifferent.
+
+VO_CAVE_04_INTRO_02.wav
+So why does it feel as though yours is slipping away faster than everyone else's?
+
+VO_CAVE_04_URGENCY_01.wav
+You are running out of time.
+
+VO_CAVE_04_URGENCY_02.wav
+You feel as though time is always chasing you.
+
+VO_CAVE_04_URGENCY_03.wav
+And slowly, everything begins to feel as though it might be too late.
+
+VO_CAVE_04_TIME_UP_01.wav
+You hear the clocks fall silent.
+
+VO_CAVE_04_TIME_UP_02.wav
+Somewhere beyond them, something begins to change.
+
+VO_CAVE_05_BOARDED_01.wav
+Bring your feelings with you.
+
+VO_CAVE_05_BOARDED_02.wav
+Let them be as they are.
+
+VO_CAVE_05_BOARDED_03.wav
+You do not have to answer every question before you move forward.
+
+VO_CAVE_05_BOARDED_04.wav
+Let's go a little further, and see what we can learn about the feelings you carry.
+
