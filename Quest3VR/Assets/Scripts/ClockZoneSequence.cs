@@ -12,6 +12,7 @@ public sealed class ClockZoneSequence : MonoBehaviour
     public GameObject countdownCanvas;
     public AudioSource tickingSource;
     public AudioSource urgentSource;
+    public AudioSource[] clockTickSources = new AudioSource[0];
 
     [Min(0f)] public float lightLeadTime = 1f;
     [Min(0f)] public float clockStartDuration = 2f;
@@ -77,6 +78,8 @@ public sealed class ClockZoneSequence : MonoBehaviour
         foreach (var light in zoneLights)
             if (light != null) light.enabled = true;
         yield return new WaitForSeconds(lightLeadTime);
+        foreach (var source in clockTickSources)
+            if (source != null) source.Play();
         yield return ChangeSpeed(1f, normalCountdownRate, clockStartDuration);
         yield return new WaitForSeconds(countdownDelay);
         if (countdown == null) yield break;
@@ -155,6 +158,8 @@ public sealed class ClockZoneSequence : MonoBehaviour
     {
         if (tickingSource != null) tickingSource.Stop();
         if (urgentSource != null) urgentSource.Stop();
+        foreach (var source in clockTickSources)
+            if (source != null) source.Stop();
     }
 
     private void OnDisable()

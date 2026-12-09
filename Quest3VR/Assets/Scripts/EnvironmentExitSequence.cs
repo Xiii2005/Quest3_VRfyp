@@ -14,6 +14,8 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
     public ParticleSystem lightningEffect;
     public AudioSource thunderSource;
     public AudioSource stoneRollingSource;
+    public AudioSource boatDrivingSource;
+    public ParticleSystem[] stoneSmokeEffects = new ParticleSystem[0];
     public DoorPiece[] doorPieces = new DoorPiece[0];
     public Collider[] passageBlockers = new Collider[0];
     public Transform boat;
@@ -23,7 +25,8 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
     public GameObject boardingPrompt;
     public BoxCollider boardingZone;
     public Transform playerHead;
-    [Min(0f)] public float thunderDelay = 0.15f;
+    public bool requireBoardingTeleport = true;
+    [Min(0f)] public float thunderDelay = 1.5f;
     [Min(0f)] public float doorDelay = 0.3f;
     [Min(0.01f)] public float doorOpenDuration = 2f;
     [Min(0f)] public float boatDelay = 1f;
@@ -36,6 +39,12 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
     private bool docked;
     private bool boarded;
     private float timeOnBoard;
+    private bool boardingTeleportConfirmed;
+
+    public void ConfirmBoardingTeleport()
+    {
+        if (docked && !boarded) boardingTeleportConfirmed = true;
+    }
 
     private void Awake()
     {
@@ -43,6 +52,7 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
         if (boardingPrompt != null) boardingPrompt.SetActive(false);
         if (lightningEffect != null)
             lightningEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        StopStoneSmoke(true);
         StopSounds();
         if (boat != null && boatStartPose != null)
             boat.SetPositionAndRotation(boatStartPose.position, boatStartPose.rotation);
@@ -69,20 +79,30 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
         if (lightningEffect != null)
         {
             lightningEffect.gameObject.SetActive(true);
+            lightningEffect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             lightningEffect.Play(true);
         }
         yield return new WaitForSeconds(thunderDelay);
         if (thunderSource != null) thunderSource.Play();
         yield return new WaitForSeconds(doorDelay);
         if (stoneRollingSource != null) stoneRollingSource.Play();
+        foreach (var smoke in stoneSmokeEffects)
+        {
+            if (smoke == null) continue;
+            smoke.gameObject.SetActive(true);
+            smoke.Play(true);
+        }
         yield return OpenDoor();
+        StopStoneSmoke(false);
         if (stoneRollingSource != null) stoneRollingSource.Stop();
         foreach (var blocker in passageBlockers)
             if (blocker != null) blocker.enabled = false;
         Physics.SyncTransforms();
         onDoorOpened.Invoke();
         yield return new WaitForSeconds(boatDelay);
+        if (boatDrivingSource != null) boatDrivingSource.Play();
         yield return MoveBoat();
+        if (boatDrivingSource != null) boatDrivingSource.Stop();
         Physics.SyncTransforms();
         docked = true;
         if (boardingHotspot != null) boardingHotspot.SetActive(true);
@@ -150,6 +170,7 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
     {
         if (!docked || boarded || boardingZone == null || playerHead == null ||
             !boardingZone.enabled || !boardingZone.gameObject.activeInHierarchy) return;
+        if (requireBoardingTeleport && !boardingTeleportConfirmed) return;
         Vector3 offset = boardingZone.transform.InverseTransformPoint(playerHead.position) - boardingZone.center;
         Vector3 half = boardingZone.size * 0.5f;
         bool inside = Mathf.Abs(offset.x) <= half.x && Mathf.Abs(offset.y) <= half.y && Mathf.Abs(offset.z) <= half.z;
@@ -165,11 +186,21 @@ public sealed class EnvironmentExitSequence : MonoBehaviour
     {
         if (thunderSource != null) thunderSource.Stop();
         if (stoneRollingSource != null) stoneRollingSource.Stop();
+        if (boatDrivingSource != null) boatDrivingSource.Stop();
+    }
+
+    private void StopStoneSmoke(bool clear)
+    {
+        foreach (var smoke in stoneSmokeEffects)
+            if (smoke != null) smoke.Stop(true, clear
+                ? ParticleSystemStopBehavior.StopEmittingAndClear
+                : ParticleSystemStopBehavior.StopEmitting);
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
         StopSounds();
+        StopStoneSmoke(true);
     }
 }
