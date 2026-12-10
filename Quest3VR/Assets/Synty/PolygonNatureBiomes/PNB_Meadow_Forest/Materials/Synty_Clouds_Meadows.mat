@@ -66,6 +66,7 @@ Material:
     - _Scattering_Edge_Dist: 0.338
     - _Scattering_Multiplier: 0.4
     - _Use_Environment_Override: 0
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _Base_Color: {r: 0.2831488, g: 0.39157256, b: 0.65837497, a: 1}
     - _Fresnel_Color: {r: 0.47161147, g: 0.432696, b: 0.894, a: 1}

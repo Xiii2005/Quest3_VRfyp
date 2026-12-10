@@ -1,0 +1,25 @@
+Boat grey view fix
+
+Cause reproduced: Meta WallPenetrationTunneling drew the grey overlay. Boat rowing previously suspended only Oculus.Interaction.Locomotion.CharacterController; FirstPersonLocomotor and the wall overlay remained active.
+
+Saved configuration on Wood_BoatV1 > Boat Rowing Controller > Suspend Locomotion:
+- Oculus.Interaction.Locomotion.CharacterController (existing)
+- Oculus.Interaction.Locomotion.FirstPersonLocomotor
+- Oculus.Interaction.Locomotion.WallPenetrationTunneling
+- Oculus.Interaction.TunnelingEffect on the WallPenetrationTunneling object
+
+The existing BeginRowing/StopRowing logic saves enabled states, pauses these components only during rowing, and restores their original states afterward.
+
+Validation: reproduced the grey overlay; traversed the full route through all five points after fixing; checked stable rig offset, suspended components, input restoration, and no horizontal teleport back after stopping.
+
+BoatCanvas remains fixed in the scene. Boat route and environment geometry were not changed.
+Reports and render checks: .utmp/BoatGreyViewCheck.
+
+Portal recurrence, 2026-12-10:
+The headset reproduction recorded no wall overlay immediately before the final waypoint (travel 35.10278). At travel 35.31696 the route stopped and restored locomotion. Logical head position jumped to (71.27, 4.32, 42.45), while tracked head remained near (84.48, 4.31, 23.04), a 23.48 metre separation. The wall mask became active at FOV 40.
+The diagnostic ray hit Environment/SM_LargeWall_b (0.294 m from the stale origin), PortalTo NextLevel trigger (18.701 m) and Wood_BoatV1/Boarding Zone trigger (22.563 m). The diagnostic sorted hits by distance; it did not record which entry the SDK's unsorted RaycastNonAlloc selected.
+
+BoatRowingController now captures the Meta character capsule pose relative to the rig when boarding, synchronizes it alongside boat translation/rotation using CharacterController.SetPose, and synchronizes once more before restoring locomotion. This refreshes the logical head anchors from the current capsule location instead of a capsule left behind on the route. No collider, portal layer or global trigger-query settings were changed.
+
+Native Play validation sampled the full five-point route at 120 positions and checked 2.5 seconds after restoring locomotion. A temporary fixed standing-head transform was injected into the locomotor and wall detector to isolate physical headset tracking during automated validation. Character pose remained aligned to the rig, restored head separation was about 0.097 m, and the wall overlay remained disabled/FOV 360. This validates route and component state logic; normal headset gameplay should still be reviewed by the user.
+Current reports: .utmp/PortalMaskCheck/user-reproduction.txt and validation.txt.

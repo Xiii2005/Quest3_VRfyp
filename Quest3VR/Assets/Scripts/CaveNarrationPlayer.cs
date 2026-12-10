@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using BitWave_Labs.AnimatedTextReveal;
 
 public sealed class CaveNarrationPlayer : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public sealed class CaveNarrationPlayer : MonoBehaviour
     private readonly HashSet<string> requested = new HashSet<string>();
     private bool playing, ownsAudio;
     private Request current;
+    private Coroutine subtitleFade;
 
     public void Enqueue(string id, TMP_Text subtitle, GameObject root,
         Action started = null, Action finished = null)
@@ -63,6 +65,15 @@ public sealed class CaveNarrationPlayer : MonoBehaviour
                     {
                         current.subtitle.gameObject.SetActive(true);
                         current.subtitle.text = line.text;
+
+                        var reveal = current.subtitle.GetComponent<AnimatedTextReveal>();
+
+                        if (reveal != null &&
+                            reveal.isActiveAndEnabled &&
+                            reveal.TextMesh == current.subtitle)
+                        {
+                            subtitleFade = StartCoroutine(reveal.FadeText(true));
+                        }
                     }
                     if (line.clip != null && voiceSource != null &&
                         voiceSource.isActiveAndEnabled && voiceSource.gameObject.activeInHierarchy)
@@ -103,9 +114,19 @@ public sealed class CaveNarrationPlayer : MonoBehaviour
 
     private void HideCurrent()
     {
+        if (subtitleFade != null)
+        {
+            StopCoroutine(subtitleFade);
+            subtitleFade = null;
+        }
+
         if (current == null) return;
-        if (current.subtitle != null) current.subtitle.text = "";
-        if (current.root != null) current.root.SetActive(false);
+
+        if (current.subtitle != null)
+            current.subtitle.text = "";
+
+        if (current.root != null)
+            current.root.SetActive(false);
     }
 
     private void OnDisable()

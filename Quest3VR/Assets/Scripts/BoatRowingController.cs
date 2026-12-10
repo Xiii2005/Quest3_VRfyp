@@ -34,6 +34,8 @@ public sealed class BoatRowingController : MonoBehaviour
     private bool haveSamples;
     private bool[] locomotionStates;
     private bool[] inputStates;
+    private Oculus.Interaction.Locomotion.CharacterController ridingCharacter;
+    private Pose characterPoseInRig;
 
     [ContextMenu("Test/Begin Rowing")]
     public void BeginRowing()
@@ -67,8 +69,22 @@ public sealed class BoatRowingController : MonoBehaviour
         if (totalLength < 0.01f) return;
         distanceTravelled = 0f;
         currentSpeed = 0f;
+        ridingCharacter = null;
+        foreach (var component in suspendLocomotion)
+        {
+            if (component is Oculus.Interaction.Locomotion.CharacterController character)
+            {
+                ridingCharacter = character;
+                Pose pose = character.Pose;
+                characterPoseInRig = new Pose(cameraRig.transform.InverseTransformPoint(pose.position),
+                    Quaternion.Inverse(cameraRig.transform.rotation) * pose.rotation);
+                break;
+            }
+        }
         if (faceRouteOnBoarding)
             VRStartHeadingAligner.AlignHeading(cameraRig.transform, cameraRig.centerEyeAnchor, GetRowingDirection());
+        SyncRidingCharacter();
+        Physics.SyncTransforms();
         haveSamples = false;
         gesture.Reset();
         IsRowing = true;
@@ -154,6 +170,16 @@ public sealed class BoatRowingController : MonoBehaviour
     {
         Pose pose = EvaluatePath(distanceTravelled);
         MoveBoatAndRig(boat, cameraRig.transform, pose.position, pose.rotation);
+        SyncRidingCharacter();
+        Physics.SyncTransforms();
+    }
+
+    private void SyncRidingCharacter()
+    {
+        if (ridingCharacter == null || cameraRig == null) return;
+        Transform rig = cameraRig.transform;
+        ridingCharacter.SetPose(new Pose(rig.TransformPoint(characterPoseInRig.position),
+            rig.rotation * characterPoseInRig.rotation));
     }
 
     private Vector3 GetRowingDirection()
@@ -193,7 +219,6 @@ public sealed class BoatRowingController : MonoBehaviour
             Quaternion turn = rotation * Quaternion.Inverse(oldRotation);
             rig.SetPositionAndRotation(position + turn * (rig.position - oldPosition), turn * rig.rotation);
         }
-        Physics.SyncTransforms();
     }
 
     public void StopRowing()
@@ -203,6 +228,8 @@ public sealed class BoatRowingController : MonoBehaviour
         currentSpeed = 0f;
         haveSamples = false;
         gesture.Reset();
+        SyncRidingCharacter();
+        Physics.SyncTransforms();
         for (int i = 0; i < inputStates.Length; i++)
             if (suspendLocomotionInputs[i] != null) suspendLocomotionInputs[i].SetActive(inputStates[i]);
         for (int i = 0; i < locomotionStates.Length; i++)

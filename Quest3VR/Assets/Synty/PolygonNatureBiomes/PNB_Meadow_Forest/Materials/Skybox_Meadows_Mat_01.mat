@@ -38,15 +38,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BUILTIN_QueueControl: -1
+    - _BUILTIN_QueueOffset: 0
     - _Distance: 1174
     - _Enable_UV_Based: 0
     - _Falloff: 1
     - _Offset: 32.3
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _Bottom_Color: {r: 1, g: 0.9490197, b: 0.90196085, a: 1}
-    - _Top_Color: {r: 0.03137255, g: 0.26666668, b: 0.5803922, a: 1}
+    - _Top_Color: {r: 0.56202275, g: 0.7443364, b: 0.98742133, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &720473716835861848
