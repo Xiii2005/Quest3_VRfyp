@@ -43,7 +43,7 @@ MonoBehaviour:
     m_Value: 0.81
   intensity:
     m_OverrideState: 1
-    m_Value: 2.19
+    m_Value: 1.5
   scatter:
     m_OverrideState: 0
     m_Value: 0.7
@@ -54,6 +54,9 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: {r: 1, g: 1, b: 1, a: 1}
   highQualityFiltering:
+    m_OverrideState: 0
+    m_Value: 0
+  filter:
     m_OverrideState: 0
     m_Value: 0
   downscale:
@@ -68,7 +71,7 @@ MonoBehaviour:
     dimension: 1
   dirtIntensity:
     m_OverrideState: 1
-    m_Value: 8.07
+    m_Value: 5
 --- !u!114 &-3164081788396188878
 MonoBehaviour:
   m_ObjectHideFlags: 3
