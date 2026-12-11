@@ -1,3 +1,0 @@
-This pack contains a collection of stylized low-poly tableware props suitable for game environments such as kitchens, restaurants, cafes, and home interiors. The models are lightweight and optimized, making them ideal for mobile games, indie projects, and stylized scenes.
-
-All assets are cleanly modeled and ready to be imported into Unity projects. The pack includes cups, plates, bowls, glasses, and jugs with simple materials and colorful designs.
