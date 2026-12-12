@@ -32,6 +32,7 @@ public sealed class PaperRollController : MonoBehaviour
     [SerializeField] private UnityEvent onUnrolled = new UnityEvent();
 
     public bool IsUnrolled { get; private set; }
+    public Material RuntimeMaterial => runtimeMaterial;
 
     private Material originalMaterial;
     private Material runtimeMaterial;

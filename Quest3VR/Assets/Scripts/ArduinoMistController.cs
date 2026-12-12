@@ -51,7 +51,7 @@ public class ArduinoMistController : MonoBehaviour
         }
         catch (Exception exception)
         {
-            Debug.LogError(
+            Debug.LogWarning(
                 $"Cannot open Arduino on {portName}: " +
                 exception.Message
             );
@@ -63,30 +63,50 @@ public class ArduinoMistController : MonoBehaviour
 #endif
     }
 
+    public event Action<string> MessageReceived;
+    private float lastMistCommand = float.NegativeInfinity;
+
     public void DiffuseForFiveSeconds()
+    {
+        if (!TryDiffuseForFiveSeconds(out string result))
+            Debug.LogWarning("Mist request skipped: " + result, this);
+    }
+
+    public bool TryDiffuseForFiveSeconds(out string result)
     {
 #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
         if (serialPort == null || !serialPort.IsOpen)
         {
-            Debug.LogError("Arduino serial port is not connected.");
-            return;
+            result = "serial_not_connected";
+            return false;
         }
-
         if (Time.realtimeSinceStartup < serialReadyTime)
         {
-            Debug.LogWarning("Arduino is still restarting. Try again.");
-            return;
+            result = "device_starting";
+            return false;
         }
-
+        if (Time.realtimeSinceStartup - lastMistCommand < 5f)
+        {
+            result = "device_busy";
+            return false;
+        }
         try
         {
             serialPort.WriteLine("MIST_5S");
+            lastMistCommand = Time.realtimeSinceStartup;
+            result = "command_sent";
             Debug.Log("Sent to Arduino: MIST_5S");
+            return true;
         }
         catch (Exception exception)
         {
-            Debug.LogError("Serial write failed: " + exception.Message);
+            result = "serial_write_failed";
+            Debug.LogWarning("Mist command failed: " + exception.Message, this);
+            return false;
         }
+#else
+        result = "serial_not_supported_on_platform";
+        return false;
 #endif
     }
 
@@ -133,6 +153,7 @@ public class ArduinoMistController : MonoBehaviour
                 if (!string.IsNullOrEmpty(message))
                 {
                     Debug.Log("Arduino: " + message);
+                    MessageReceived?.Invoke(message);
                 }
             }
         }
