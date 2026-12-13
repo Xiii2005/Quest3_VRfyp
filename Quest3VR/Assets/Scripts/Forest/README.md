@@ -54,3 +54,13 @@ ForestNarration/ForestGuidance 包含五个下一站箭头，复用项目现有 
 ForestStoryFlow 不调用 Arduino，不以香味成功为进度条件。
 实验分组、五种香味、闻花次数及生长策略仍由现有 GardenSession / ScentZoneTrigger 控制。
 翻页、捕星、蓝色高亮、纸张展开和擦拭逻辑继续使用原组件。
+
+Forest 入口关闭
+
+StartZone/PortalCloseAudio 上的 ForestEntrancePortalClose 在场景开始后等待 2 秒真实时间，
+然后播放 PortalClose.wav，同时把 PortalFromPreviousLevel 根物体及其子特效平滑缩小，完成后隐藏。
+AudioSource 通过 Inspector 添加，位于门外的兄弟物体上，因此门隐藏后声音仍会播完。
+Close Delay 可修改等待时间；Shrink Duration 为缩小过程时长，默认 1.2 秒，使用真实时间。
+缩小完成后恢复隐藏物体的原始 Scale，不改变编辑模式下门的大小。
+音量在同物体 AudioSource 调整，当前 0.65，3D 范围 1.5～12 米。
+Play On Awake、Loop 关闭，每轮场景只关闭并播放一次。
