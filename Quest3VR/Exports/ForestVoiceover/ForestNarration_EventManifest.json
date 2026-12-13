@@ -1,0 +1,301 @@
+{
+  "status": "planned_not_wired_in_unity",
+  "read_book_pages": false,
+  "source_sha256": "609f256dc05868d244c539dfa72f2699ca3bef4f1b2313bb2feb3bf37f7762a6",
+  "clips": [
+    {
+      "id": "01-01",
+      "text": "A moment ago, you may have felt the pressure of time, along with the worries you couldn't let go of."
+    },
+    {
+      "id": "01-02",
+      "text": "Now, we can slow down a little."
+    },
+    {
+      "id": "01-03",
+      "text": "Here, there’s space to notice how you feel, and explore ways of making room for those feelings."
+    },
+    {
+      "id": "01-04",
+      "text": "Follow the guides, and explore one step at a time, at your own pace."
+    },
+    {
+      "id": "02-01",
+      "text": "Time keeps moving forward."
+    },
+    {
+      "id": "02-02",
+      "text": "And we keep hurrying along with it, filling our days to the brim."
+    },
+    {
+      "id": "02-03",
+      "text": "Busy working, busy preparing, we forget to leave a little room for living."
+    },
+    {
+      "id": "02-05",
+      "text": "Listen to the wind moving through the leaves."
+    },
+    {
+      "id": "02-06",
+      "text": "Watch a leaf drift gently to the ground."
+    },
+    {
+      "id": "02-08",
+      "text": "Life needs these little moments of “wasted” time."
+    },
+    {
+      "id": "03-01",
+      "text": "Sometimes, we want to know the outcome so badly that it becomes hard to begin."
+    },
+    {
+      "id": "03-02",
+      "text": "But a flower cannot tell you how it will bloom the moment you plant it."
+    },
+    {
+      "id": "03-03",
+      "text": "What we can do is care for the one small step in front of us."
+    },
+    {
+      "id": "03-05",
+      "text": "Let’s experience this gradual process of growing together."
+    },
+    {
+      "id": "03-06",
+      "text": "Look, a little change has already begun."
+    },
+    {
+      "id": "03-08",
+      "text": "Flowers take time to bloom. So do we."
+    },
+    {
+      "id": "03-09",
+      "text": "When you keep taking action with patience and persistence, the outcome won’t be too bad."
+    },
+    {
+      "id": "03-10",
+      "text": "Because along the way, you’ll gain something more important than the outcome itself."
+    },
+    {
+      "id": "04-01",
+      "text": "Do you remember these words that made you worry?"
+    },
+    {
+      "id": "04-02",
+      "text": "When they appear in your mind, they can sound so certain."
+    },
+    {
+      "id": "04-06",
+      "text": "Pause for a moment, and take a closer look at these thoughts."
+    },
+    {
+      "id": "04-07",
+      "text": "What facts support this thought? And what might it be leaving out?"
+    },
+    {
+      "id": "04-09",
+      "text": "Try opening a scroll, and gently rubbing it with the eraser."
+    },
+    {
+      "id": "04-10",
+      "text": "Let’s make room for a more complete way of seeing things."
+    },
+    {
+      "id": "04-13",
+      "text": "You can acknowledge your worries, while still leaving room for other possibilities."
+    },
+    {
+      "id": "04-14",
+      "text": "Look at the scales now."
+    },
+    {
+      "id": "04-15",
+      "text": "The worries are still there. Another way of understanding them now carries its own weight."
+    },
+    {
+      "id": "04-16",
+      "text": "We may not be able to make anxiety disappear completely."
+    },
+    {
+      "id": "04-17",
+      "text": "But when it returns, we can try responding to ourselves with more balance and kindness."
+    },
+    {
+      "id": "05-01",
+      "text": "You’ve come a long way. For now, you can give your mind a little rest."
+    },
+    {
+      "id": "05-03",
+      "text": "Let’s think of this place as a secret garden we’ve discovered together."
+    },
+    {
+      "id": "05-04",
+      "text": "You can stay here a little longer."
+    },
+    {
+      "id": "06-I01",
+      "text": "There’s a book here."
+    },
+    {
+      "id": "06-I02",
+      "text": "It seems to hold some of the feelings we’ve just experienced, and the little insights we’ve found along the way."
+    },
+    {
+      "id": "06-I03",
+      "text": "Open it and take a look."
+    },
+    {
+      "id": "06-I04",
+      "text": "Perhaps one of its pages will remind you of a story of your own."
+    },
+    {
+      "id": "06-S01",
+      "text": "Look at those little stars, shining with light."
+    },
+    {
+      "id": "06-S02",
+      "text": "Try catching one, and see what everyday moment it holds."
+    },
+    {
+      "id": "07-01",
+      "text": "Our journey is coming to a close, for now."
+    },
+    {
+      "id": "07-05",
+      "text": "Back in everyday life, stress may still return."
+    },
+    {
+      "id": "07-06",
+      "text": "You can try pausing for a moment, taking care of the next small step,"
+    },
+    {
+      "id": "07-07",
+      "text": "looking at your worries from another angle, and remembering to notice the everyday moments worth cherishing."
+    },
+    {
+      "id": "07-09",
+      "text": "May things go well for you today, tomorrow, and in all the days ahead."
+    }
+  ],
+  "groups": [
+    {
+      "id": "01",
+      "name": "Forest opening",
+      "trigger": "After entering RelaxedForest and completing the fade-in; once per experience.",
+      "clips": [
+        "01-01",
+        "01-02",
+        "01-03",
+        "01-04"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Bench",
+      "trigger": "After successful teleportation to the bench, facing BenchZoneCanvas; once. Afterwards, leave 8–12 seconds of ambient sound.",
+      "clips": [
+        "02-01",
+        "02-02",
+        "02-03",
+        "02-05",
+        "02-06",
+        "02-08"
+      ]
+    },
+    {
+      "id": "03-INTRO",
+      "name": "Planting introduction",
+      "trigger": "On first entering Flower Pots Zone. Afterwards, show planting/watering icons and allow interaction without continuous narration.",
+      "clips": [
+        "03-01",
+        "03-02",
+        "03-03",
+        "03-05"
+      ]
+    },
+    {
+      "id": "03-SPROUT",
+      "name": "First sprout",
+      "trigger": "When the first seedling finishes its first growth animation and reaches Stage2; once for the zone.",
+      "clips": [
+        "03-06"
+      ]
+    },
+    {
+      "id": "03-BLOOM",
+      "name": "Flowering",
+      "trigger": "After the second watering and blooming animation. Whether to wait for the first mature flower or all three remains to be decided.",
+      "clips": [
+        "03-08",
+        "03-09",
+        "03-10"
+      ]
+    },
+    {
+      "id": "04-INTRO",
+      "name": "Reframing introduction",
+      "trigger": "On first entering Positive Scale Zone. Brief pause after 04-07, then introduce the eraser interaction.",
+      "clips": [
+        "04-01",
+        "04-02",
+        "04-06",
+        "04-07",
+        "04-09",
+        "04-10",
+        "04-13"
+      ]
+    },
+    {
+      "id": "04-COMPLETE",
+      "name": "Reframing completion",
+      "trigger": "After all four scrolls are erased and placed on the right-hand tray; once.",
+      "clips": [
+        "04-14",
+        "04-15",
+        "04-16",
+        "04-17"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Greenhouse",
+      "trigger": "On first entering the Greenhouse viewing area; once. Scent output is independent and optional for progression.",
+      "clips": [
+        "05-01",
+        "05-03",
+        "05-04"
+      ]
+    },
+    {
+      "id": "06-INTRO",
+      "name": "Book introduction",
+      "trigger": "On first entering HappyBook Zone; once. Page text is read silently by the player.",
+      "clips": [
+        "06-I01",
+        "06-I02",
+        "06-I03",
+        "06-I04"
+      ]
+    },
+    {
+      "id": "06-STARS",
+      "name": "Star-catching introduction",
+      "trigger": "When Page4_back first becomes visible at reading position 4 and star collection starts; once. Do not repeat on revisiting the page.",
+      "clips": [
+        "06-S01",
+        "06-S02"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Experience ending",
+      "trigger": "After all four stars have been collected and the player reaches the final spread at reading position 7 (Page7_back and The End). Leave a reading pause before starting. If using a separate ending area, also wait for arrival. No page-narration completion dependency.",
+      "clips": [
+        "07-01",
+        "07-05",
+        "07-06",
+        "07-07",
+        "07-09"
+      ]
+    }
+  ]
+}

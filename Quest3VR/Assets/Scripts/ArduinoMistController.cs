@@ -7,16 +7,21 @@ using System.IO.Ports;
 
 public class ArduinoMistController : MonoBehaviour
 {
-    public enum ScentChannel { Ocean, Flower }
+    public enum ScentChannel { Ocean = 0, Flower = 1, Wood = 2, Mint = 3, Narcissus = 4, Jasmine = 5 }
 
     [Header("Serial Settings")]
     [SerializeField] private string portName = "COM3";
-    [SerializeField] private int baudRate = 115200;
+    [SerializeField] private int baudRate = 9600;
 
     [Header("Multi-Channel Firmware Interface")]
     [SerializeField] private bool multiChannelReady;
-    [SerializeField] private string oceanFiveSecondCommand = "";
-    [SerializeField] private string flowerFiveSecondCommand = "";
+    [SerializeField] private string oceanFiveSecondCommand = "OCEAN_5S";
+
+    [SerializeField] private string woodFiveSecondCommand = "WOOD_5S";
+    [SerializeField] private string mintFiveSecondCommand = "MINT_5S";
+    [SerializeField] private string narcissusFiveSecondCommand = "NARCISSUS_5S";
+    [SerializeField] private string jasmineFiveSecondCommand = "JASMINE_5S";
+    [SerializeField] private ScentChannel testScent = ScentChannel.Ocean;
 
 #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
     private SerialPort serialPort;
@@ -81,7 +86,8 @@ public class ArduinoMistController : MonoBehaviour
 
     public bool TryDiffuseForFiveSeconds(out string result)
     {
-        return TrySendMistCommand("MIST_5S", out result);
+        result = "scent_channel_required";
+        return false;
     }
 
     public bool TryDiffuseForFiveSeconds(ScentChannel channel, out string result)
@@ -95,7 +101,11 @@ public class ArduinoMistController : MonoBehaviour
         switch (channel)
         {
             case ScentChannel.Ocean: command = oceanFiveSecondCommand; break;
-            case ScentChannel.Flower: command = flowerFiveSecondCommand; break;
+            case ScentChannel.Flower: result = "specific_flower_scent_required"; return false;
+            case ScentChannel.Wood: command = woodFiveSecondCommand; break;
+            case ScentChannel.Mint: command = mintFiveSecondCommand; break;
+            case ScentChannel.Narcissus: command = narcissusFiveSecondCommand; break;
+            case ScentChannel.Jasmine: command = jasmineFiveSecondCommand; break;
             default: result = "unknown_scent_channel"; return false;
         }
         if (string.IsNullOrWhiteSpace(command))
@@ -162,7 +172,8 @@ public class ArduinoMistController : MonoBehaviour
     [ContextMenu("TEST: Diffuse For 5 Seconds")]
     private void TestDiffuse()
     {
-        DiffuseForFiveSeconds();
+        if (!TryDiffuseForFiveSeconds(testScent, out string result))
+            Debug.LogWarning("Mist request skipped: " + result, this);
     }
 
 #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN

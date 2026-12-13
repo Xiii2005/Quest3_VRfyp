@@ -13,10 +13,22 @@ namespace ForestGarden
         public enum StudyGroup { Control, Experimental }
         public enum GrowthMistPolicy { FirstFlowerInZone, EveryFlower }
 
+        [Serializable]
+        public class FlowerScent
+        {
+            public string flowerId;
+            public ArduinoMistController.ScentChannel scent;
+        }
+
         public StudyGroup studyGroup = StudyGroup.Control;
         public GrowthMistPolicy growthMistPolicy = GrowthMistPolicy.FirstFlowerInZone;
         public string sessionCode = "pilot";
         public ArduinoMistController mistController;
+        public FlowerScent[] flowerScents = {
+            new FlowerScent { flowerId = "garden_persistence", scent = ArduinoMistController.ScentChannel.Mint },
+            new FlowerScent { flowerId = "garden_action", scent = ArduinoMistController.ScentChannel.Narcissus },
+            new FlowerScent { flowerId = "garden_patience", scent = ArduinoMistController.ScentChannel.Jasmine }
+        };
         public Transform playerHead;
         public GardenPot[] pots = new GardenPot[0];
         public GardenSeed[] seeds = new GardenSeed[0];
@@ -113,16 +125,33 @@ namespace ForestGarden
         void RequestMist(string kind, string flowerId, int attempt)
         {
             nextScentTime = Time.realtimeSinceStartup + scentInterval;
-            Record(kind + "_request", flowerId, attempt, "accepted");
+            bool mapped = TryGetFlowerScent(flowerId, out var scent);
+            string details = mapped ? "scent=" + scent.ToString().ToLowerInvariant() + ";duration_seconds=5" : "flower_scent_not_configured";
+            Record(kind + "_request", flowerId, attempt, "accepted", details);
             if (studyGroup == StudyGroup.Control)
             {
-                Record(kind + "_output", flowerId, attempt, "control_no_mist");
+                Record(kind + "_output", flowerId, attempt, "control_no_mist", details);
                 return;
             }
-            string result = "controller_not_assigned";
-            bool sent = mistController != null && mistController.TryDiffuseForFiveSeconds(out result);
+            string result = !mapped ? "flower_scent_not_configured" : mistController != null && !mistController.isActiveAndEnabled ? "controller_disabled" : "controller_not_assigned";
+            bool sent = mapped && mistController != null && mistController.isActiveAndEnabled &&
+                mistController.TryDiffuseForFiveSeconds(scent, out result);
             if (sent) CommandsSent++;
-            Record(kind + "_output", flowerId, attempt, sent ? "command_sent" : result);
+            Record(kind + "_output", flowerId, attempt, sent ? "command_sent" : result, details);
+        }
+
+        public bool TryGetFlowerScent(string flowerId, out ArduinoMistController.ScentChannel scent)
+        {
+            if (flowerScents != null)
+                foreach (var entry in flowerScents)
+                    if (entry != null && !string.IsNullOrWhiteSpace(entry.flowerId) &&
+                        string.Equals(entry.flowerId, flowerId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        scent = entry.scent;
+                        return true;
+                    }
+            scent = default;
+            return false;
         }
 
         public void FlowerPicked(string flowerId)

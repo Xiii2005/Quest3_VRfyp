@@ -6,6 +6,7 @@ public sealed class ScenePortal : MonoBehaviour
     public BoxCollider portalZone;
     public Transform playerHead;
     public string targetScene = "RelaxedForest";
+    [SerializeField] private ExperienceSceneLoader sceneLoader;
 
     private bool loading;
 
@@ -32,7 +33,15 @@ public sealed class ScenePortal : MonoBehaviour
             return;
         }
 
-        loading = true;
-        SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Single);
+        if (sceneLoader != null)
+        {
+            sceneLoader.StartScene(targetScene);
+            loading = sceneLoader.IsLoading;
+        }
+        else
+        {
+            loading = true;
+            SceneManager.LoadSceneAsync(targetScene, LoadSceneMode.Single);
+        }
     }
 }

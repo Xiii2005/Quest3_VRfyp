@@ -15,7 +15,7 @@ Controller 参数：
 - Flip Audio Source：通过 Inspector 添加的固定 AudioSource，无运行时创建。
 - Flip Clips：BookPageFlip1～3，成功翻页时随机播放，避免紧邻重复。
 - Flip Volume：默认 0.8。
-- On Page Settled(int)：页面动画完成后触发，编号从 0 开始；预留给后续旁白和记忆球流程，目前没有流程监听。
+- On Page Settled(int)：页面动画完成后触发，编号从 0 开始。不连接逐页朗读。BookMemoryProgress 仍通过 PageSettled 事件检测何时开放捕星，保留这个事件。
 
 贴图对应（编辑任意内容仍使用 MegaBook 的 Page Params）：
 - Sheet 0：Page1_front / Page1_back。
@@ -43,8 +43,17 @@ ForestCollectionBook 上的 BookMemoryProgress：
 - Stars 是四个 MemoryStar 场景对象；不要把这个数组改成同一个对象的重复引用。
 - Unlock Outline Layer 使用现有 HoverOutline。Flash Duration 默认 1.25 秒，仅成功捕获时短暂描边。
 - MegaBookBuilder 的 Render Layers 平时只保留 Default；不要再默认勾 HoverOutline。
-- On Memory Unlocked(int) 和 On All Memories Unlocked 预留给旁白和区域流程，目前没有监听。
+- On Memory Unlocked(int) 已连接捕星音效与延迟 0.15 秒的解锁音效；不播放书页文字旁白。
+- On All Memories Unlocked 目前没有流程监听。后续结尾旁白还要结合末页到达条件，避免刚捕获第四颗星就打断玩家阅读。
 
 StarNet 使用手柄近距离 Grip 抓取。NetCatchVolume 位于网口，只用于捕获；手柄碰到星星、未抓网时碰到星星都不会解锁。
 NetStarCatcher 的 Grab Instruction 在第一次抓起网时隐藏。网使用现有 Meta Grabbable / GrabInteractable，自由旋转，松手后恢复物理。
 星星保持原模型大小，MemoryStar 仅添加小幅漂浮和旋转。重进 Play 会重置本轮收集进度。
+
+Forest 旁白方案（以最终配音稿为准）：
+- 取消全部 06-B 开头的绘本逐页旁白，包括额外的绘本结尾朗读。
+- 保留 06-I01～06-I04：首次进入 HappyBook 区域时播放。
+- 保留 06-S01～06-S02：首次到达 Page4_back、捕星开始时播放一次；回翻不重复。
+- 捕星、翻页、解锁、高亮及对应 SFX 均保留。书页解锁只显示文字供玩家阅读。
+- 整体结尾使用 07 系列。流程方案为四颗星全部收集后，玩家翻到阅读位置 7（左 Page7_back、右 The End），留出阅读停顿再开始；不等待任何书页朗读完成。
+- 43 段最终文案与触发方案位于 Exports/ForestVoiceover。当前 Forest 旁白播放器尚未接线；此处记录配音与后续接线方案，不表示已经实现自动播放。
