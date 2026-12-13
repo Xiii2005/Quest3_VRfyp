@@ -7,9 +7,16 @@ using System.IO.Ports;
 
 public class ArduinoMistController : MonoBehaviour
 {
+    public enum ScentChannel { Ocean, Flower }
+
     [Header("Serial Settings")]
     [SerializeField] private string portName = "COM3";
     [SerializeField] private int baudRate = 115200;
+
+    [Header("Multi-Channel Firmware Interface")]
+    [SerializeField] private bool multiChannelReady;
+    [SerializeField] private string oceanFiveSecondCommand = "";
+    [SerializeField] private string flowerFiveSecondCommand = "";
 
 #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
     private SerialPort serialPort;
@@ -74,6 +81,38 @@ public class ArduinoMistController : MonoBehaviour
 
     public bool TryDiffuseForFiveSeconds(out string result)
     {
+        return TrySendMistCommand("MIST_5S", out result);
+    }
+
+    public bool TryDiffuseForFiveSeconds(ScentChannel channel, out string result)
+    {
+        if (!multiChannelReady)
+        {
+            result = "multi_channel_not_configured";
+            return false;
+        }
+        string command;
+        switch (channel)
+        {
+            case ScentChannel.Ocean: command = oceanFiveSecondCommand; break;
+            case ScentChannel.Flower: command = flowerFiveSecondCommand; break;
+            default: result = "unknown_scent_channel"; return false;
+        }
+        if (string.IsNullOrWhiteSpace(command))
+        {
+            result = "channel_command_not_configured";
+            return false;
+        }
+        if (command.Contains("\n") || command.Contains("\r"))
+        {
+            result = "channel_command_must_be_one_line";
+            return false;
+        }
+        return TrySendMistCommand(command.Trim(), out result);
+    }
+
+    private bool TrySendMistCommand(string command, out string result)
+    {
 #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
         if (serialPort == null || !serialPort.IsOpen)
         {
@@ -92,10 +131,10 @@ public class ArduinoMistController : MonoBehaviour
         }
         try
         {
-            serialPort.WriteLine("MIST_5S");
+            serialPort.WriteLine(command);
             lastMistCommand = Time.realtimeSinceStartup;
             result = "command_sent";
-            Debug.Log("Sent to Arduino: MIST_5S");
+            Debug.Log("Sent to Arduino: " + command);
             return true;
         }
         catch (Exception exception)
