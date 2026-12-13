@@ -1,5 +1,5 @@
 {
-  "status": "planned_not_wired_in_unity",
+  "status": "wired_in_unity_add_audio_sources_in_inspector",
   "read_book_pages": false,
   "source_sha256": "609f256dc05868d244c539dfa72f2699ca3bef4f1b2313bb2feb3bf37f7762a6",
   "clips": [
@@ -223,7 +223,7 @@
     {
       "id": "03-BLOOM",
       "name": "Flowering",
-      "trigger": "After the second watering and blooming animation. Whether to wait for the first mature flower or all three remains to be decided.",
+      "trigger": "After all three flowers finish blooming after their second watering; picked mature flowers also count.",
       "clips": [
         "03-08",
         "03-09",

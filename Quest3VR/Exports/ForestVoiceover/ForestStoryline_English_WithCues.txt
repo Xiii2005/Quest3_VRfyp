@@ -2,7 +2,7 @@
 
 Current plan: 43 spoken clips. Picture-book page narration is removed. IDs and production cues are not spoken.
 
-Implementation status: Forest narration has not yet been wired in Unity. Existing page-turn, star unlock, outline and SFX behavior is preserved.
+Implementation status: Forest narration and subtitle fade-in are wired in Unity and checked in an isolated scene. Add AudioSources manually to ForestNarration and ForestNarration/EndingAudio.
 
 01 — Forest opening
 
@@ -67,7 +67,7 @@ Look, a little change has already begun.
 
 03-BLOOM — Flowering
 
-[TRIGGER: After the second watering and blooming animation. Whether to wait for the first mature flower or all three remains to be decided.]
+[TRIGGER: After all three flowers finish their second-watering bloom animation; picked mature flowers also count.]
 
 03-08
 Flowers take time to bloom. So do we.

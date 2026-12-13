@@ -56,4 +56,4 @@ Forest 旁白方案（以最终配音稿为准）：
 - 保留 06-S01～06-S02：首次到达 Page4_back、捕星开始时播放一次；回翻不重复。
 - 捕星、翻页、解锁、高亮及对应 SFX 均保留。书页解锁只显示文字供玩家阅读。
 - 整体结尾使用 07 系列。流程方案为四颗星全部收集后，玩家翻到阅读位置 7（左 Page7_back、右 The End），留出阅读停顿再开始；不等待任何书页朗读完成。
-- 43 段最终文案与触发方案位于 Exports/ForestVoiceover。当前 Forest 旁白播放器尚未接线；此处记录配音与后续接线方案，不表示已经实现自动播放。
+- 43 段最终文案已通过 ForestNarration/ForestStoryFlow 接入，资产为 Assets/NarrativeData/ForestNarration.asset。完整说明见 Assets/Scripts/Forest/README.md；两个旁白／结尾音源由用户在 Inspector 添加。

@@ -2,7 +2,7 @@
 
 以用户最终配音稿为准，共 43 段。取消全部 06-B 绘本内容朗读；保留具体环节旁白。
 
-当前状态：Forest 旁白尚未接入 Unity。以下是更新后的接线方案；现有翻页、捕星解锁、高亮与 SFX 保持现状。
+当前状态：Forest 旁白与字幕已接入 Unity，并通过独立流程检查。还需在 ForestNarration 和 ForestNarration/EndingAudio 各手动添加一个 AudioSource。
 
 ## 01 Forest 开场
 
@@ -82,7 +82,7 @@ Look, a little change has already begun.
 
 ## 03-BLOOM 第二次浇水后的开花旁白
 
-【触发】第二次浇水、开花动画结束后播放。首朵成熟或三朵全部成熟的选择仍待确定；闻花保持可选。
+【触发】三朵花全部完成第二次浇水后的开花动画后播放；已摘下的成熟花也算完成。闻花保持可选。
 
 **03-08**
 

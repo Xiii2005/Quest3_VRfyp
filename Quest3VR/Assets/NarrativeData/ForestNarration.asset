@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9aaf816fbf81a4ba91c621e7a08083, type: 3}
+  m_Name: ForestNarration
+  m_EditorClassIdentifier: Assembly-CSharp::ForestNarrationScript
+  segments:
+  - id: 01
+    lines:
+    - id: 01-01
+      text: A moment ago, you may have felt the pressure of time, along with the
+        worries you couldn't let go of.
+      clip: {fileID: 8300000, guid: 4ad1da256ba363e4d9d35536706d7576, type: 3}
+      pauseBefore: 0
+    - id: 01-02
+      text: Now, we can slow down a little.
+      clip: {fileID: 8300000, guid: cb24dc7f4e2a788498e1803d2765160e, type: 3}
+      pauseBefore: 0
+    - id: 01-03
+      text: "Here, there\u2019s space to notice how you feel, and explore ways of
+        making room for those feelings."
+      clip: {fileID: 8300000, guid: 96742b2d3dba207408ab23bfffaae0df, type: 3}
+      pauseBefore: 0
+    - id: 01-04
+      text: Follow the guides, and explore one step at a time, at your own pace.
+      clip: {fileID: 8300000, guid: 692b35f06edf52f4986b237a8a121d1a, type: 3}
+      pauseBefore: 0
+  - id: 02
+    lines:
+    - id: 02-01
+      text: Time keeps moving forward.
+      clip: {fileID: 8300000, guid: 31c6e985a4fd7c8449da5a8fa390b3df, type: 3}
+      pauseBefore: 0
+    - id: 02-02
+      text: And we keep hurrying along with it, filling our days to the brim.
+      clip: {fileID: 8300000, guid: 33a6dac97fd18ba4f93951120ba45b8d, type: 3}
+      pauseBefore: 0
+    - id: 02-03
+      text: Busy working, busy preparing, we forget to leave a little room for living.
+      clip: {fileID: 8300000, guid: 3eac47e7a54daff48950c61171bb8e7e, type: 3}
+      pauseBefore: 0
+    - id: 02-05
+      text: Listen to the wind moving through the leaves.
+      clip: {fileID: 8300000, guid: 8aabfcdfcc354ba4bb8054423525d1ba, type: 3}
+      pauseBefore: 0
+    - id: 02-06
+      text: Watch a leaf drift gently to the ground.
+      clip: {fileID: 8300000, guid: 79fa0ae97879d0a4da1cdd57a5e1fdc1, type: 3}
+      pauseBefore: 0
+    - id: 02-08
+      text: "Life needs these little moments of \u201Cwasted\u201D time."
+      clip: {fileID: 8300000, guid: edc55aae43e95684caa4e75c2bde9bce, type: 3}
+      pauseBefore: 0
+  - id: 03-INTRO
+    lines:
+    - id: 03-01
+      text: Sometimes, we want to know the outcome so badly that it becomes hard
+        to begin.
+      clip: {fileID: 8300000, guid: 13f502788b048944faded858b850be93, type: 3}
+      pauseBefore: 0
+    - id: 03-02
+      text: But a flower cannot tell you how it will bloom the moment you plant it.
+      clip: {fileID: 8300000, guid: 8c201f7b8c000874284ff5a0319d914e, type: 3}
+      pauseBefore: 0
+    - id: 03-03
+      text: What we can do is care for the one small step in front of us.
+      clip: {fileID: 8300000, guid: 4a3535b36dcbc3b49a62043399b022eb, type: 3}
+      pauseBefore: 0
+    - id: 03-05
+      text: "Let\u2019s experience this gradual process of growing together."
+      clip: {fileID: 8300000, guid: c0bea0c50cdb3ea44a1e853987565026, type: 3}
+      pauseBefore: 0
+  - id: 03-SPROUT
+    lines:
+    - id: 03-06
+      text: Look, a little change has already begun.
+      clip: {fileID: 8300000, guid: 66a2e1490d290b54098887e08d524a48, type: 3}
+      pauseBefore: 0
+  - id: 03-BLOOM
+    lines:
+    - id: 03-08
+      text: Flowers take time to bloom. So do we.
+      clip: {fileID: 8300000, guid: 3d5abbb025fe7ef4e8b0427cae6da539, type: 3}
+      pauseBefore: 0
+    - id: 03-09
+      text: "When you keep taking action with patience and persistence, the outcome
+        won\u2019t be too bad."
+      clip: {fileID: 8300000, guid: 1ecef0a0a2a70ae4792fc60c1e9b9e8a, type: 3}
+      pauseBefore: 0
+    - id: 03-10
+      text: "Because along the way, you\u2019ll gain something more important than
+        the outcome itself."
+      clip: {fileID: 8300000, guid: 22ce9db14709e93439df8983e9af60ab, type: 3}
+      pauseBefore: 0
+  - id: 04-INTRO
+    lines:
+    - id: 04-01
+      text: Do you remember these words that made you worry?
+      clip: {fileID: 8300000, guid: 88e3f42c161fd1d4e9154b59785f262d, type: 3}
+      pauseBefore: 0
+    - id: 04-02
+      text: When they appear in your mind, they can sound so certain.
+      clip: {fileID: 8300000, guid: 5295245b19f72f1428f72e25286dc5fb, type: 3}
+      pauseBefore: 0
+    - id: 04-06
+      text: Pause for a moment, and take a closer look at these thoughts.
+      clip: {fileID: 8300000, guid: 705ff17521129ac4b8d2bbee4aec2af2, type: 3}
+      pauseBefore: 0
+    - id: 04-07
+      text: What facts support this thought? And what might it be leaving out?
+      clip: {fileID: 8300000, guid: 2f8d835387d0f1743a7be1cfab232f5a, type: 3}
+      pauseBefore: 0
+    - id: 04-09
+      text: Try opening a scroll, and gently rubbing it with the eraser.
+      clip: {fileID: 8300000, guid: 4dd9c6625e3ebc945a37ab108fc5d2d3, type: 3}
+      pauseBefore: 0.8
+    - id: 04-10
+      text: "Let\u2019s make room for a more complete way of seeing things."
+      clip: {fileID: 8300000, guid: ac8b671d813e0c64b87d5b727943c7dd, type: 3}
+      pauseBefore: 0
+    - id: 04-13
+      text: You can acknowledge your worries, while still leaving room for other
+        possibilities.
+      clip: {fileID: 8300000, guid: 5933bcc9f9f7c184b8e53c67e12468ef, type: 3}
+      pauseBefore: 0
+  - id: 04-COMPLETE
+    lines:
+    - id: 04-14
+      text: Look at the scales now.
+      clip: {fileID: 8300000, guid: 64eb15c52bbbf3e488662a2ba672f89a, type: 3}
+      pauseBefore: 0
+    - id: 04-15
+      text: The worries are still there. Another way of understanding them now carries
+        its own weight.
+      clip: {fileID: 8300000, guid: 34d1657f5238d7b49b30e780e4c5b729, type: 3}
+      pauseBefore: 0
+    - id: 04-16
+      text: We may not be able to make anxiety disappear completely.
+      clip: {fileID: 8300000, guid: 9cb10ef573a37b244b1a8630213582de, type: 3}
+      pauseBefore: 0
+    - id: 04-17
+      text: But when it returns, we can try responding to ourselves with more balance
+        and kindness.
+      clip: {fileID: 8300000, guid: acc1ca04c4d0edb4b9bbf21a090a0399, type: 3}
+      pauseBefore: 0
+  - id: 05
+    lines:
+    - id: 05-01
+      text: "You\u2019ve come a long way. For now, you can give your mind a little
+        rest."
+      clip: {fileID: 8300000, guid: c93861e0fc4b60244a8931643f9f238d, type: 3}
+      pauseBefore: 0
+    - id: 05-03
+      text: "Let\u2019s think of this place as a secret garden we\u2019ve discovered
+        together."
+      clip: {fileID: 8300000, guid: 6335ae7cc2cd3634faed08f4b406fcfc, type: 3}
+      pauseBefore: 0
+    - id: 05-04
+      text: You can stay here a little longer.
+      clip: {fileID: 8300000, guid: 110a922f4b0e2c44996edbaf4a4981cd, type: 3}
+      pauseBefore: 0
+  - id: 06-INTRO
+    lines:
+    - id: 06-I01
+      text: "There\u2019s a book here."
+      clip: {fileID: 8300000, guid: 3813793e84ac394479eb5c50b3c2380c, type: 3}
+      pauseBefore: 0
+    - id: 06-I02
+      text: "It seems to hold some of the feelings we\u2019ve just experienced, and
+        the little insights we\u2019ve found along the way."
+      clip: {fileID: 8300000, guid: c9f2d5811411cae48b3bf3dd0363517c, type: 3}
+      pauseBefore: 0
+    - id: 06-I03
+      text: Open it and take a look.
+      clip: {fileID: 8300000, guid: 18afb15e475780e4db9691912f245b7a, type: 3}
+      pauseBefore: 0
+    - id: 06-I04
+      text: Perhaps one of its pages will remind you of a story of your own.
+      clip: {fileID: 8300000, guid: 5f690ba708013c04ab8602e4348313c5, type: 3}
+      pauseBefore: 0
+  - id: 06-STARS
+    lines:
+    - id: 06-S01
+      text: Look at those little stars, shining with light.
+      clip: {fileID: 8300000, guid: 902741d779c7a084da5ea6a857ccb278, type: 3}
+      pauseBefore: 0
+    - id: 06-S02
+      text: Try catching one, and see what everyday moment it holds.
+      clip: {fileID: 8300000, guid: ab3849dfd6accaf48b10e407dbd99849, type: 3}
+      pauseBefore: 0
+  - id: 07
+    lines:
+    - id: 07-01
+      text: Our journey is coming to a close, for now.
+      clip: {fileID: 8300000, guid: 84b874ae34ddbd74784e5b92ef69b4bc, type: 3}
+      pauseBefore: 0
+    - id: 07-05
+      text: Back in everyday life, stress may still return.
+      clip: {fileID: 8300000, guid: 02d2bef88a9e845439c5a18552ec9b23, type: 3}
+      pauseBefore: 0
+    - id: 07-06
+      text: You can try pausing for a moment, taking care of the next small step,
+      clip: {fileID: 8300000, guid: 119feb494e19417448ab3363232fb9fc, type: 3}
+      pauseBefore: 0
+    - id: 07-07
+      text: looking at your worries from another angle, and remembering to notice
+        the everyday moments worth cherishing.
+      clip: {fileID: 8300000, guid: 373641ff933a9d3418721ef631af6ac8, type: 3}
+      pauseBefore: 0
+    - id: 07-09
+      text: May things go well for you today, tomorrow, and in all the days ahead.
+      clip: {fileID: 8300000, guid: 486a6f7fd1b88564e820fdec93618b71, type: 3}
+      pauseBefore: 1.2
