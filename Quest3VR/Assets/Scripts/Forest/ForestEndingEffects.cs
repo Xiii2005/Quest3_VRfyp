@@ -12,6 +12,7 @@ public sealed class ForestEndingEffects : MonoBehaviour
     [Min(0f)] public float chimeInterval = 1.5f;
     public bool loopEffects = true;
     public bool HasPlayed { get; private set; }
+    public float StartedAt { get; private set; }
     bool chimesRunning;
 
     void Reset() => chimeSource = GetComponent<AudioSource>();
@@ -25,6 +26,7 @@ public sealed class ForestEndingEffects : MonoBehaviour
     {
         if (HasPlayed || !isActiveAndEnabled) return;
         HasPlayed = true;
+        StartedAt = Time.realtimeSinceStartup;
         foreach (var trail in trails)
         {
             if (!trail) continue;
@@ -60,7 +62,7 @@ public sealed class ForestEndingEffects : MonoBehaviour
         chimesRunning = false;
     }
 
-    void OnDisable()
+    public void StopEnding()
     {
         StopAllCoroutines();
         chimesRunning = false;
@@ -68,6 +70,8 @@ public sealed class ForestEndingEffects : MonoBehaviour
         foreach (var trail in trails)
             if (trail) trail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
+
+    void OnDisable() => StopEnding();
 
     public bool IsPlaying
     {

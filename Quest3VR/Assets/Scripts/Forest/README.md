@@ -25,13 +25,15 @@ Forest 旁白与字幕
 - Bench：真实传送完成后播放 02；结束后保留 10 秒环境声，再显示前往花盆区的箭头。
 - 花盆区：进入范围播放 03-INTRO；首株 Stage2 播放一次 03-SPROUT；三株全部开花后播放 03-BLOOM，再显示天平区箭头。已经摘下的成熟花仍算完成。
 - Positive Scale：进入范围播放 04-INTRO；四张卷轴都已擦拭完成、松手且在右托盘内稳定 0.5 秒，才播放 04-COMPLETE。
-- Greenhouse：进入原 GreenhouseTriggerZone 的水平范围播放 05；结束后保留 8 秒观赏时间，再显示书本区箭头。
+- Greenhouse：前一阶段完成后，进入 ForestGuidance/Arrival_Greenhouse 的水平半径范围播放 05；Greenhouse Area 的 Volume 留空，Center 绑定该 Arrival 点，Radius 为 1.5 米。移动 Arrival 点会同时改变旁白触发位置。原 GreenhouseTriggerZone 继续独立控制香味。旁白结束后保留 Greenhouse Rest Seconds 的观赏时间，再显示书本区箭头。
 - HappyBook：进入范围播放 06-INTRO；首次捕星开放时播放 06-STARS。普通翻页、回翻和解锁单面均不朗读书页文字。
 - 结尾：四颗星收集完，并且在书本附近停留于阅读位置 7（左 Page7_back、右 The End）6 秒后播放 07。提前离开或继续翻页会重新计时。
 - 07-09 前有 1.2 秒停顿；从这个停顿开始启动 FinalFX 和四种 Chime。
 - 结尾 Final FX 默认持续循环；四段 Chime 随机播放，不连续重复，上一段播完后再等 Chime Interval 秒。
-- 旁白结束后显示 Experience complete，循环的特效与声音继续播放，不等待它们停止。关闭 EndingAudio 物体或离开场景时停止。
-- EndingAudio 上的 Loop Effects 可关闭循环；非循环模式仍最多额外等候 Maximum Effect Tail Seconds 秒再显示结束提示。
+- Final FX 启动时开始真实时间计时。最后一组旁白播放结束且 FX 已展示至少 Minimum Ending Effect Seconds（8 秒）后，开始结束渐黑。
+- Ending Fade Out Seconds（1.5 秒）控制画面与本 Forest 场景所有 AudioSource 同步淡出；使用相机已有 ExperienceEntryFade，不创建音源或改变系统音量。
+- 完全黑屏后停止 FX、chime 和环境声，保持黑屏，触发 On Experience Completed；不再显示旧的 Experience complete 面板，不自动切场景或退出程序。
+- EndingAudio 上的 Loop Effects 继续控制黑屏前的特效和随机 chime 循环。旧 Maximum Effect Tail Seconds 已由上述明确的展示时长与渐黑时长替代。
 - 同组旁白每轮只播放一次，所有完成提示进入同一队列，不打断正在播放的区域引导。
 
 字幕

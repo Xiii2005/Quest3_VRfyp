@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using ForestGarden;
 using JusticeScale.Scripts.Scales;
 using Oculus.Interaction;
@@ -49,12 +50,15 @@ public sealed class ForestStoryFlow : MonoBehaviour
     [Min(0f)] public float greenhouseRestSeconds = 8f;
     [Min(.1f)] public float placementHoldSeconds = .5f;
     [Min(0f)] public float finalReadingSeconds = 6f;
-    [Min(0f)] public float maximumEffectTailSeconds = 15f;
+    public OVRScreenFade endingScreenFade;
+    [Min(0f)] public float minimumEndingEffectSeconds = 8f;
+    [Min(0f)] public float endingFadeOutSeconds = 1.5f;
     public UnityEvent onExperienceCompleted = new UnityEvent();
     public Stage CurrentStage { get; private set; }
     public bool BenchArrived { get; private set; }
     bool entered, sproutQueued, bloomQueued, scaleCompleteQueued, starsQueued, endingQueued;
     float placedTime, finalReadTime;
+    bool finishing;
 
     void Awake()
     {
@@ -170,10 +174,39 @@ public sealed class ForestStoryFlow : MonoBehaviour
     void PrepareLine(string id) { if (id == "07-09" && endingEffects) endingEffects.PlayEnding(); }
     IEnumerator FinishExperience()
     {
-        float until = Time.realtimeSinceStartup + maximumEffectTailSeconds;
-        while (endingEffects && !endingEffects.loopEffects && endingEffects.IsPlaying && Time.realtimeSinceStartup < until) yield return null;
+        if (finishing) yield break;
+        finishing = true;
+        float effectsStarted = endingEffects && endingEffects.HasPlayed ? endingEffects.StartedAt : Time.realtimeSinceStartup;
+        while (Time.realtimeSinceStartup - effectsStarted < minimumEndingEffectSeconds) yield return null;
+
+        if (!endingScreenFade && playerHead) endingScreenFade = playerHead.GetComponentInChildren<OVRScreenFade>(true);
+        if (!endingScreenFade || !endingScreenFade.isActiveAndEnabled)
+        {
+            Debug.LogError("Assign the Forest camera's active OVRScreenFade to Ending Screen Fade.", this);
+            yield break;
+        }
+        var sources = new List<AudioSource>();
+        var volumes = new List<float>();
+        foreach (var source in FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (source.gameObject.scene != gameObject.scene) continue;
+            sources.Add(source); volumes.Add(source.volume);
+        }
+        float initialAlpha = endingScreenFade.currentAlpha;
+        float started = Time.realtimeSinceStartup;
+        while (Time.realtimeSinceStartup - started < endingFadeOutSeconds)
+        {
+            float progress = Mathf.SmoothStep(0f, 1f, (Time.realtimeSinceStartup - started) / endingFadeOutSeconds);
+            endingScreenFade.SetExplicitFade(Mathf.Lerp(initialAlpha, 1f, progress));
+            for (int i = 0; i < sources.Count; i++) if (sources[i]) sources[i].volume = volumes[i] * (1f - progress);
+            yield return null;
+        }
+        endingScreenFade.SetExplicitFade(1f);
+        foreach (var source in sources)
+            if (source) { source.volume = 0f; source.mute = true; source.Stop(); }
+        if (endingEffects) endingEffects.StopEnding();
+        if (completionPanel) completionPanel.SetActive(false);
         CurrentStage = Stage.Complete;
-        if (completionPanel) completionPanel.SetActive(true);
         onExperienceCompleted.Invoke();
     }
 }

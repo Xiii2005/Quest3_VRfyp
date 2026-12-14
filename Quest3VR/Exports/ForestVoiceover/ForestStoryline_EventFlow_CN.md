@@ -200,6 +200,8 @@ Try catching one, and see what everyday moment it holds.
 
 【触发】四颗星全部收集，且玩家翻到阅读位置 7（左 Page7_back、右 The End）后，留出阅读停顿再开始；若使用独立结尾区，再结合到达条件。取消等待绘本朗读结束的条件。07-07 后短暂停顿，启动 Magic Trail 与四种 Line Chime，再播放 07-09。
 
+【结束】从 Magic Trail 启动时开始计时，保持循环的 FX 和随机 Chime。FX 至少展示 8 秒，且 07-09 旁白播放完成后，画面和 Forest 场景声音同步用 1.5 秒淡出；完全黑屏后停止 FX 与声音，保持黑屏并触发体验完成接口。
+
 **07-01**
 
 Our journey is coming to a close, for now.
