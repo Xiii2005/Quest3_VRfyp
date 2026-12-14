@@ -29,7 +29,9 @@ Forest 旁白与字幕
 - HappyBook：进入范围播放 06-INTRO；首次捕星开放时播放 06-STARS。普通翻页、回翻和解锁单面均不朗读书页文字。
 - 结尾：四颗星收集完，并且在书本附近停留于阅读位置 7（左 Page7_back、右 The End）6 秒后播放 07。提前离开或继续翻页会重新计时。
 - 07-09 前有 1.2 秒停顿；从这个停顿开始启动 FinalFX 和四种 Chime。
-- 结尾音效与粒子收尾后，显示 Experience complete。默认最长额外等候特效 15 秒，可调 Maximum Effect Tail Seconds。
+- 结尾 Final FX 默认持续循环；四段 Chime 随机播放，不连续重复，上一段播完后再等 Chime Interval 秒。
+- 旁白结束后显示 Experience complete，循环的特效与声音继续播放，不等待它们停止。关闭 EndingAudio 物体或离开场景时停止。
+- EndingAudio 上的 Loop Effects 可关闭循环；非循环模式仍最多额外等候 Maximum Effect Tail Seconds 秒再显示结束提示。
 - 同组旁白每轮只播放一次，所有完成提示进入同一队列，不打断正在播放的区域引导。
 
 字幕
@@ -54,6 +56,7 @@ ForestNarration/ForestGuidance 包含五个下一站箭头，复用项目现有 
 ForestStoryFlow 不调用 Arduino，不以香味成功为进度条件。
 实验分组、五种香味、闻花次数及生长策略仍由现有 GardenSession / ScentZoneTrigger 控制。
 翻页、捕星、蓝色高亮、纸张展开和擦拭逻辑继续使用原组件。
+PositiveScaleZone/Eraser 使用 EraserHoverTarget 检测射线，RayHoverOutline 控制原网格的蓝色 HoverOutline 层；移开射线后清除，不改变近距离抓取或擦拭设置。
 
 Forest 入口关闭
 

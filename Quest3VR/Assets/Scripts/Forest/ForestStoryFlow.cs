@@ -171,7 +171,7 @@ public sealed class ForestStoryFlow : MonoBehaviour
     IEnumerator FinishExperience()
     {
         float until = Time.realtimeSinceStartup + maximumEffectTailSeconds;
-        while (endingEffects && endingEffects.IsPlaying && Time.realtimeSinceStartup < until) yield return null;
+        while (endingEffects && !endingEffects.loopEffects && endingEffects.IsPlaying && Time.realtimeSinceStartup < until) yield return null;
         CurrentStage = Stage.Complete;
         if (completionPanel) completionPanel.SetActive(true);
         onExperienceCompleted.Invoke();
