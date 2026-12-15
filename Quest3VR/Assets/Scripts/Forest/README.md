@@ -27,10 +27,10 @@ Forest 旁白与字幕
 - Positive Scale：进入范围播放 04-INTRO；四张卷轴都已擦拭完成、松手且在右托盘内稳定 0.5 秒，才播放 04-COMPLETE。
 - Greenhouse：前一阶段完成后，进入 ForestGuidance/Arrival_Greenhouse 的水平半径范围播放 05；Greenhouse Area 的 Volume 留空，Center 绑定该 Arrival 点，Radius 为 1.5 米。移动 Arrival 点会同时改变旁白触发位置。原 GreenhouseTriggerZone 继续独立控制香味。旁白结束后保留 Greenhouse Rest Seconds 的观赏时间，再显示书本区箭头。
 - HappyBook：进入范围播放 06-INTRO；首次捕星开放时播放 06-STARS。普通翻页、回翻和解锁单面均不朗读书页文字。
-- 结尾：四颗星收集完，并且在书本附近停留于阅读位置 7（左 Page7_back、右 The End）6 秒后播放 07。提前离开或继续翻页会重新计时。
-- 07-09 前有 1.2 秒停顿；从这个停顿开始启动 FinalFX 和四种 Chime。
+- 结尾：四颗星收集完，并且在书本附近停留于阅读位置 7（左 Page7_back、右 The End）2 秒后播放 07。提前离开或继续翻页会重新计时。
+- 结束语第一句 07-01 开始时启动 FinalFX 和随机 Chime，覆盖整段结束语。07-09 前原有的 1.2 秒停顿保留。
 - 结尾 Final FX 默认持续循环；四段 Chime 随机播放，不连续重复，上一段播完后再等 Chime Interval 秒。
-- Final FX 启动时开始真实时间计时。最后一组旁白播放结束且 FX 已展示至少 Minimum Ending Effect Seconds（8 秒）后，开始结束渐黑。
+- Final FX 启动时开始真实时间计时。最后一组旁白播放结束且 FX 已展示至少 Minimum Ending Effect Seconds（15 秒）后，开始结束渐黑。旁白音频和播放速度保持原样。
 - Ending Fade Out Seconds（1.5 秒）控制画面与本 Forest 场景所有 AudioSource 同步淡出；使用相机已有 ExperienceEntryFade，不创建音源或改变系统音量。
 - 完全黑屏后停止 FX、chime 和环境声，保持黑屏，触发 On Experience Completed；不再显示旧的 Experience complete 面板，不自动切场景或退出程序。
 - EndingAudio 上的 Loop Effects 继续控制黑屏前的特效和随机 chime 循环。旧 Maximum Effect Tail Seconds 已由上述明确的展示时长与渐黑时长替代。

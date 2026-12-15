@@ -49,9 +49,9 @@ public sealed class ForestStoryFlow : MonoBehaviour
     [Min(0f)] public float benchRestSeconds = 10f;
     [Min(0f)] public float greenhouseRestSeconds = 8f;
     [Min(.1f)] public float placementHoldSeconds = .5f;
-    [Min(0f)] public float finalReadingSeconds = 6f;
+    [Min(0f)] public float finalReadingSeconds = 2f;
     public OVRScreenFade endingScreenFade;
-    [Min(0f)] public float minimumEndingEffectSeconds = 8f;
+    [Min(0f)] public float minimumEndingEffectSeconds = 15f;
     [Min(0f)] public float endingFadeOutSeconds = 1.5f;
     public UnityEvent onExperienceCompleted = new UnityEvent();
     public Stage CurrentStage { get; private set; }
@@ -171,7 +171,7 @@ public sealed class ForestStoryFlow : MonoBehaviour
         if (seconds > 0f) yield return new WaitForSecondsRealtime(seconds);
         Advance(stage, arrow);
     }
-    void PrepareLine(string id) { if (id == "07-09" && endingEffects) endingEffects.PlayEnding(); }
+    void PrepareLine(string id) { if (id == "07-01" && endingEffects) endingEffects.PlayEnding(); }
     IEnumerator FinishExperience()
     {
         if (finishing) yield break;
