@@ -35,6 +35,10 @@ public sealed class CaveStoryFlow : MonoBehaviour
     private float allPlacedTime;
     private float[] releasedTimes;
 
+#if UNITY_EDITOR
+    public bool CanRecoverScale => balanceEntered && !scaleComplete;
+#endif
+
     private void Awake()
     {
         if (zoneLighting != null) zoneLighting.ShowWake();

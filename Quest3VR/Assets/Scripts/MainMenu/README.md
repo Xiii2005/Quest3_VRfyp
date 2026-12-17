@@ -8,7 +8,7 @@ StartButton/Lever 上的 LeverStartController：
 - Grabbable：同物体上的 Meta Grabbable。
 - Moving Lever：Lever 根节点。
 - Rotation Frame：StartButton/LeverAxis，固定铰链方向。
-- Travel Angle：从初始姿态到另一端的相对转角，当前 -60 度（模型初始 +30 度，结束约 -30 度）。
+- Travel Angle：从初始姿态到另一端的相对转角，当前 -30 度（模型初始 +30 度，结束约 0 度）。总拉动范围为 30 度。
 - Activation Progress：默认 0.94，拉到接近另一端才触发。
 - End Hold Time：默认 0.12 秒；需要仍然抓住把手。
 - On Pulled：已经连接 StartButton 上的 ExperienceSceneLoader.StartExperience。
@@ -17,7 +17,7 @@ StartButton 上的 ExperienceSceneLoader：
 - Target Scene：StressedCave。这个场景已经在启用的 Build Scene List 中。
 - 使用 LoadSceneAsync / Single 切换，LeverStartController 和 Loader 都有重复触发保护。
 
-OneGrabRotateTransformer 的 Min / Max Angle 是相对开始抓取前的初始化状态，当前为 -60 / 0，不是模型 Inspector 中的绝对 Z 角度。
+OneGrabRotateTransformer 的 Min / Max Angle 是相对开始抓取前的初始化状态，当前为 -30 / 0，不是模型 Inspector 中的绝对 Z 角度。按 Activation Progress=0.94，约拉动 28.2 度并保持 0.12 秒即可触发。
 场景保持原模型的位置、大小和起始倾斜。仅圆球 Collider 用于抓取；杆和小铰链的原 Collider 已禁用。
 GrabInteractable 的 Grab Source 指向顶端 Sphere，避免抓取源落在铰链中心而无法顺畅转动。
 手柄射线指向圆球时使用已有蓝色 HoverOutline 提示；实际拉动使用近距离 Grip。

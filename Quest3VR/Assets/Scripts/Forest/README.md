@@ -62,6 +62,8 @@ PositiveScaleZone/Eraser 使用 EraserHoverTarget 检测射线，RayHoverOutline
 
 Forest 入口关闭
 
+Play Mode 测试恢复：Tools → VR → Play Mode Recovery 可把未放上托盘的纸卷放回原位，或在天平阶段手动播放完成旁白后继续流程。展开和擦拭进度保留；正式正常流程不自动跳过。详见 Assets/Editor/PlayModeRecovery_README.md。
+
 StartZone/PortalCloseAudio 上的 ForestEntrancePortalClose 在场景开始后等待 2 秒真实时间，
 然后播放 PortalClose.wav，同时把 PortalFromPreviousLevel 根物体及其子特效平滑缩小，完成后隐藏。
 AudioSource 通过 Inspector 添加，位于门外的兄弟物体上，因此门隐藏后声音仍会播完。

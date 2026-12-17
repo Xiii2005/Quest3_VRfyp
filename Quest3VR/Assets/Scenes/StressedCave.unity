@@ -23432,8 +23432,8 @@ Transform:
   m_GameObject: {fileID: 1206262750}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.6151354, z: -0, w: 0.7884215}
-  m_LocalPosition: {x: -0.57208633, y: 0.00046730042, z: -1.0347595}
-  m_LocalScale: {x: 0.40000004, y: 0.4, z: 0.40000004}
+  m_LocalPosition: {x: -0.75, y: 0.00046730042, z: -1.249}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 950262236}
@@ -25563,7 +25563,11 @@ MonoBehaviour:
   baudRate: 9600
   multiChannelReady: 0
   oceanFiveSecondCommand: 
-  flowerFiveSecondCommand: 
+  woodFiveSecondCommand: WOOD_5S
+  mintFiveSecondCommand: MINT_5S
+  narcissusFiveSecondCommand: NARCISSUS_5S
+  jasmineFiveSecondCommand: JASMINE_5S
+  testScent: 0
 --- !u!4 &1295242871
 Transform:
   m_ObjectHideFlags: 0
@@ -268240,8 +268244,8 @@ Transform:
   m_GameObject: {fileID: 145757027599949750}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.6931442, z: -0, w: 0.720799}
-  m_LocalPosition: {x: 0.345726, y: 0.0001745224, z: -1.5537415}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalPosition: {x: 0.372, y: 0.0001745224, z: -1.488}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 404926859}
@@ -340247,8 +340251,8 @@ Transform:
   m_GameObject: {fileID: 6650758800218484560}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.1182187, z: -0, w: 0.9929876}
-  m_LocalPosition: {x: -0.03382492, y: 0, z: -0.7697296}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalPosition: {x: 0.024, y: 0, z: -0.564}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2117450093}
@@ -340274,8 +340278,8 @@ Transform:
   m_GameObject: {fileID: 5914343426419618442}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7523707, z: -0, w: 0.65874}
-  m_LocalPosition: {x: -0.44912338, y: 0.00046730042, z: -1.9142075}
-  m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
+  m_LocalPosition: {x: -0.449, y: 0.00046730042, z: -2.146}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 472407247}

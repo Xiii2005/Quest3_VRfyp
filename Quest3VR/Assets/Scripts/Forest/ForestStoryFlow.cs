@@ -108,9 +108,7 @@ public sealed class ForestStoryFlow : MonoBehaviour
                 if (!Enter(scaleArea, "04-INTRO", scaleSubtitle)) break;
                 placedTime = AllReframedAndPlaced() ? placedTime + Time.deltaTime : 0f;
                 if (placedTime >= placementHoldSeconds && !scaleCompleteQueued)
-                {
-                    scaleCompleteQueued = true; Speak("04-COMPLETE", scaleSubtitle, () => Advance(Stage.Greenhouse, 3));
-                }
+                    CompleteScale();
                 break;
             case Stage.Greenhouse:
                 if (!entered && greenhouseArea.Contains(playerHead))
@@ -143,6 +141,25 @@ public sealed class ForestStoryFlow : MonoBehaviour
         if (!area.Contains(playerHead)) return false;
         entered = true; HideArrows(); Speak(segment, view); return true;
     }
+
+    void CompleteScale()
+    {
+        if (scaleCompleteQueued) return;
+        scaleCompleteQueued = true;
+        Speak("04-COMPLETE", scaleSubtitle, () => Advance(Stage.Greenhouse, 3));
+    }
+
+#if UNITY_EDITOR
+    public bool CanRecoverScale => CurrentStage == Stage.Scale && entered && !scaleCompleteQueued;
+
+    [ContextMenu("Test/Complete Positive Scale")]
+    public void CompleteScaleForTesting()
+    {
+        if (!Application.isPlaying || !CanRecoverScale) return;
+        Debug.Log("Manual Play Mode recovery: completing Positive Scale.", this);
+        CompleteScale();
+    }
+#endif
 
     public bool AllReframedAndPlaced()
     {

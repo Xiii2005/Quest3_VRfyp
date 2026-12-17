@@ -12469,7 +12469,7 @@ MonoBehaviour:
   grabbable: {fileID: 1597355499}
   movingLever: {fileID: 1597355495}
   rotationFrame: {fileID: 2076868159}
-  travelAngle: -60
+  travelAngle: -30
   activationProgress: 0.94
   endHoldTime: 0.12
   onPulled:
@@ -12550,7 +12550,7 @@ MonoBehaviour:
   _constraints:
     MinAngle:
       Constrain: 1
-      Value: -60
+      Value: -30
     MaxAngle:
       Constrain: 1
       Value: 0
